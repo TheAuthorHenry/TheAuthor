@@ -1,0 +1,235 @@
+/* the Author: holding page. Hand-made zine, neon on dark (see the "Henry's site v1" design). */
+
+@font-face {
+  font-family: "Permanent Marker";
+  src: url("fonts/permanent-marker-latin-400-normal.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Caveat";
+  src: url("fonts/caveat-latin-700-normal.woff2") format("woff2");
+  font-weight: 700;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Space Mono";
+  src: url("fonts/space-mono-latin-400-normal.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: dark;
+  --navy: #0b0f24;
+  --navy-deep: #070a19;
+  --magenta: #ff4fd8;
+  --cyan: #5ef2e6;
+  --lime: #c8ff3d;
+  --paper: #f4f1e8;
+  --muted: #a9acc9;
+  --marker: "Permanent Marker", "Marker Felt", "Comic Sans MS", cursive;
+  --hand: "Caveat", "Bradley Hand", "Segoe Print", cursive;
+  --mono: "Space Mono", ui-monospace, Menlo, Consolas, monospace;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--navy-deep);
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2.5rem;
+  padding: 3rem 1.25rem;
+  background: radial-gradient(120% 80% at 50% 0%, #19204a 0%, var(--navy) 55%, var(--navy-deep) 100%);
+  color: var(--paper);
+  font: 400 1rem/1.6 var(--mono);
+  text-align: center;
+  position: relative;
+  isolation: isolate;
+}
+
+/* Rain on the window: static streaks, no motion. */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    repeating-linear-gradient(103deg, transparent 0 31px, rgb(94 242 230 / 0.07) 31px 32px),
+    repeating-linear-gradient(99deg, transparent 0 57px, rgb(255 79 216 / 0.05) 57px 58px);
+  mask-image: linear-gradient(to bottom, black, transparent 85%);
+}
+
+.desk {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  max-width: 40rem;
+  @media (prefers-reduced-motion: no-preference) {
+    animation: arrive 900ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+}
+
+@keyframes arrive {
+  from {
+    opacity: 0;
+    translate: 0 0.75rem;
+  }
+}
+
+.title {
+  margin: 0 0 2rem;
+  font: 400 clamp(2.75rem, 11vw, 5.25rem) / 1 var(--marker);
+  white-space: nowrap;
+  color: var(--magenta);
+  rotate: -2deg;
+  text-shadow:
+    0 0 0.35rem rgb(255 79 216 / 0.5),
+    0 0 1.75rem rgb(255 79 216 / 0.28),
+    0.05em 0.05em 0 rgb(94 242 230 / 0.45);
+}
+
+/* A page torn out of the sketchbook and taped up. */
+.note {
+  position: relative;
+  width: min(26rem, 100%);
+  padding: 1.75rem 1.5rem 1.25rem;
+  background: var(--paper);
+  color: var(--navy);
+  rotate: 1.5deg;
+  box-shadow: 0 0.9rem 2rem rgb(0 0 0 / 0.45);
+}
+
+.note::before {
+  content: "";
+  position: absolute;
+  top: -0.85rem;
+  left: 50%;
+  width: 7rem;
+  height: 1.7rem;
+  translate: -50% 0;
+  rotate: -4deg;
+  background: rgb(200 255 61 / 0.6);
+}
+
+.lamp {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.lamp__ink {
+  fill: none;
+  stroke: var(--navy);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.lamp__thin {
+  stroke-width: 1.75;
+}
+
+.lamp__shade {
+  fill: var(--magenta);
+  stroke: var(--navy);
+  stroke-width: 2;
+  stroke-linejoin: round;
+}
+
+.lamp__bulb {
+  fill: var(--lime);
+  stroke: var(--navy);
+  stroke-width: 1.5;
+}
+
+.lamp__tip--a {
+  fill: var(--cyan);
+}
+
+.lamp__tip--b {
+  fill: var(--magenta);
+}
+
+.note__text {
+  margin: 0.75rem 0 0;
+  font: 700 clamp(1.5rem, 4.6vw, 1.9rem) / 1.2 var(--hand);
+  text-wrap: balance;
+}
+
+.status {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin: 2.25rem 0 0;
+  padding: 0.45rem 0.9rem;
+  border: 1px dashed rgb(94 242 230 / 0.5);
+  border-radius: 1.4rem;
+  font-size: 0.85rem;
+  line-height: 1.4;
+  color: var(--cyan);
+  text-align: left;
+  text-wrap: balance;
+}
+
+.dot {
+  flex: none;
+  width: 0.55rem;
+  height: 0.55rem;
+  border-radius: 50%;
+  background: var(--lime);
+  box-shadow: 0 0 0.6rem var(--lime);
+}
+
+.status[data-status="away"] {
+  color: var(--muted);
+  border-color: rgb(169 172 201 / 0.45);
+}
+
+.status[data-status="away"] .dot {
+  background: var(--muted);
+  box-shadow: none;
+}
+
+a {
+  color: var(--cyan);
+  text-underline-offset: 0.2em;
+}
+
+a:focus-visible {
+  outline: 3px solid var(--cyan);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+footer {
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+@media (forced-colors: active) {
+  body::before,
+  .note::before {
+    display: none;
+  }
+
+  .note,
+  .status {
+    border: 1px solid CanvasText;
+  }
+}
