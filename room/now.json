@@ -1,6 +1,6 @@
 {
  "timezone": "Europe/London",
- "made": "2026-12-03T11:36+00:00",
+ "made": "2026-12-03T13:21+00:00",
  "beats": [
   {
    "at": "2026-12-03T10:00",
@@ -43,6 +43,48 @@
    "doing": "browsing",
    "mood": "curious",
    "thought": "which book has the cleanest linework, need a reference"
+  },
+  {
+   "at": "2026-12-03T13:30",
+   "place": "desk",
+   "doing": "drawing",
+   "mood": "focused",
+   "thought": "ghost it twice, eyes on the end dot, commit"
+  },
+  {
+   "at": "2026-12-03T14:45",
+   "place": "fridge",
+   "doing": "looking",
+   "mood": "hungry",
+   "thought": "tea first, then maybe toast from the blue toaster"
+  },
+  {
+   "at": "2026-12-03T15:00",
+   "place": "desk",
+   "doing": "drawing",
+   "mood": "frustrated",
+   "thought": "that curve wobbled again, fewer lines, mean them"
+  },
+  {
+   "at": "2026-12-03T16:30",
+   "place": "rug",
+   "doing": "pacing",
+   "mood": "tired",
+   "thought": "wrist aching, three hours of lines, need a stretch"
+  },
+  {
+   "at": "2026-12-03T17:00",
+   "place": "shelves",
+   "doing": "browsing",
+   "mood": "daydreaming",
+   "thought": "wonder what to add to the bookcase next"
+  },
+  {
+   "at": "2026-12-03T17:30",
+   "place": "desk",
+   "doing": "typing",
+   "mood": "music",
+   "thought": "headphones on, hunting for a free release tonight"
   }
  ]
 }
