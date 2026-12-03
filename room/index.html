@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="robots" content="noindex">
+<title>the Author · at home</title>
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<style>
+  :root { --ink:#0b0a1c; --neon:#ff3fa4; --cyan:#48e5f0; --lime:#c8ff3d; --paper:#f1ecdf; }
+  * { box-sizing: border-box; }
+  html, body { margin:0; background:var(--ink); color:var(--paper); font-family: "Space Mono", ui-monospace, Menlo, Consolas, monospace; }
+  main { max-width: 1280px; margin: 0 auto; padding: 14px 12px 28px; }
+  h1 { font-size: 14px; font-weight: 400; letter-spacing: .06em; margin: 2px 0 10px; }
+  h1 a { color: var(--lime); text-decoration: none; }
+  #stage { position: relative; width: 100%; aspect-ratio: 16 / 9; background:#0d0c24; border-radius: 10px; overflow: hidden; }
+  #stage img, #stage canvas { position:absolute; inset:0; width:100%; height:100%; display:block; }
+  #bubble { position:absolute; transform: translate(-50%, -100%); width: max-content; max-width: min(42%, 260px); padding: 7px 11px 8px;
+            border-radius: 14px; background: var(--paper); color: #17152b; font-size: clamp(10px, 1.6vw, 15px); line-height: 1.3;
+            text-wrap: balance; box-shadow: 0 4px 0 rgba(0,0,0,.35); opacity:0; transition: opacity .35s; pointer-events:none; }
+  #bubble::after { content:""; position:absolute; left:50%; bottom:-13px; width:9px; height:9px; margin-left:-12px; border-radius:50%;
+            background: var(--paper); box-shadow: 9px 9px 0 -2px var(--paper); }
+  #bubble.on { opacity: 1; }
+  #load { position:absolute; inset:0; display:grid; place-items:center; font-size:13px; color:var(--cyan); background:#0d0c24; }
+  #caption { font-size:12px; opacity:.65; margin-top:10px; min-height:1.3em; }
+  @media (prefers-reduced-motion: reduce) { #bubble { transition:none; } }
+</style>
+<script type="importmap">
+{ "imports": { "three": "./vendor/three.module.min.js" } }
+</script>
+</head>
+<body>
+<main>
+  <h1><a href="../">the Author</a> · at home</h1>
+  <div id="stage">
+    <img id="backdrop" src="backdrop.jpg" alt="A studio flat in Peckham at night: bookcase, bed, a desk under the window, a fridge.">
+    <canvas id="gl"></canvas>
+    <div id="bubble" aria-live="polite"></div>
+    <div id="load">putting the kettle on…</div>
+  </div>
+  <div id="caption"></div>
+</main>
+
+<script type="module">
+import * as THREE from "three";
+import { GLTFLoader } from "./vendor/loaders/GLTFLoader.js";
+
+// ------------------------------------------------------------------ dials
+const WALK_SPEED = 1.15;          // metres a second
+const TURN_SPEED = 5.0;           // radians a second
+const FADE = 0.35;                // seconds to blend from one movement to the next
+const BLINK_EVERY = [2.2, 4.5];   // seconds between blinks
+const THOUGHT_SHOW = 8, THOUGHT_GAP = 40;   // seconds a thought stays up, and until it comes back
+const REFRESH_MIN = 5;            // how often the page looks for a new plan
+const STALE_HOURS = 20;           // older than this and he falls back on his usual day
+
+// what each (place, doing) looks like. sit/lie positions are in metres: x along the wall, z towards us, y up.
+const ACTS = {
+  "desk/drawing":   { clip: "writing",            pose: { x: 1.19, y: 0,     z: -0.55, face: 180 } },
+  "desk/typing":    { clip: "typing",             pose: { x: 1.19, y: 0,     z: -0.55, face: 180 } },
+  "desk/thinking":  { clip: "sitting_idle",       pose: { x: 1.19, y: -0.03, z: -0.55, face: 0 } },
+  "bed/sleeping":   { clip: "sleeping_idle",      pose: { x: -1.05, y: 0.46, z: -1.10, face: 0 }, coatOff: true, quiet: true },
+  "bed/sitting":    { clip: "sitting_idle",       pose: { x: -1.00, y: -0.05, z: -0.70, face: 0 } },
+  "fridge/looking": { clip: "opening",            alt: "idle" },
+  "rug/music":      { clip: "listening_to_music", alt: "idle" },
+  "rug/pacing":     { clip: "thinking",           alt: "looking_around" },
+  "shelves/browsing": { clip: "looking_around",   alt: "thinking" },
+};
+const FACES = { calm: "daily_content", happy: "core_soft_smile", focused: "work_focused", stuck: "work_stumped", pleased: "work_satisfied",
+  proud: "work_proud", tired: "core_tired", sleepy: "daily_groggy", asleep: "core_asleep", hungry: "daily_hungry", daydreaming: "work_daydreaming",
+  shy: "shy_shy_smile", worried: "shy_nervous", grumpy: "daily_grumpy", bored: "core_bored", curious: "work_reading", frustrated: "work_frustrated",
+  sad: "core_sad", eureka: "work_eureka", music: "daily_music" };
+const SAYS = { drawing: "drawing", typing: "typing", thinking: "thinking", sleeping: "asleep", sitting: "sitting on the bed",
+  looking: "staring into the fridge", music: "listening to something", pacing: "pacing about", browsing: "at the bookcase" };
+// his usual day, for when there's no plan to follow
+const USUAL = [["00:00", "bed", "sleeping", "asleep"], ["08:40", "fridge", "looking", "sleepy"], ["09:00", "rug", "music", "calm"],
+  ["10:00", "desk", "typing", "focused"], ["11:30", "shelves", "browsing", "curious"], ["12:00", "desk", "thinking", "daydreaming"],
+  ["12:45", "fridge", "looking", "hungry"], ["13:30", "desk", "drawing", "focused"], ["16:30", "rug", "music", "tired"],
+  ["17:30", "fridge", "looking", "hungry"], ["18:15", "desk", "typing", "calm"], ["20:00", "rug", "pacing", "daydreaming"],
+  ["21:00", "bed", "sitting", "calm"], ["22:00", "desk", "drawing", "focused"], ["23:30", "bed", "sleeping", "asleep"]];
+
+const el = (id) => document.getElementById(id);
+const stage = el("stage"), canvas = el("gl"), bubble = el("bubble"), caption = el("caption");
+const params = new URLSearchParams(location.search);
+
+// London's clock (or ?at=2026-12-03T14:00 to look at another moment)
+const londonFmt = new Intl.DateTimeFormat("sv-SE", { timeZone: "Europe/London", year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", hour12: false });
+const startedAt = Date.now(), pretend = params.get("at");
+function london() {
+  if (pretend && /^\d{4}-\d\d-\d\dT\d\d:\d\d$/.test(pretend)) {
+    const d = new Date(pretend + ":00Z"); d.setTime(d.getTime() + (Date.now() - startedAt));
+    return d.toISOString().slice(0, 16);
+  }
+  return londonFmt.format(new Date()).replace(" ", "T").slice(0, 16);
+}
+const hoursBetween = (a, b) => (Date.parse(b + ":00Z") - Date.parse(a + ":00Z")) / 3600000;
+
+let plan = [];
+async function fetchPlan() {
+  try { const r = await fetch("now.json?t=" + Math.floor(Date.now() / 60000), { cache: "no-store" }); if (r.ok) plan = (await r.json()).beats || []; }
+  catch (e) { /* keep the plan we have */ }
+}
+function currentBeat() {
+  const now = london(); let best = null;
+  for (const b of plan) if (b.at <= now && (!best || b.at > best.at)) best = b;
+  if (best && hoursBetween(best.at, now) < STALE_HOURS && ACTS[best.place + "/" + best.doing]) return best;
+  const hm = now.slice(11); let u = USUAL[0];
+  for (const row of USUAL) if (row[0] <= hm) u = row;
+  return { at: "usual-" + u[0], place: u[1], doing: u[2], mood: u[3], thought: "" };
+}
+
+const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
+renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+renderer.toneMapping = THREE.AgXToneMapping; renderer.toneMappingExposure = 1.0;
+renderer.setClearColor(0x000000, 0);
+const scene = new THREE.Scene();
+const view = new THREE.PerspectiveCamera(23, 16 / 9, 0.1, 60);
+function resize() { renderer.setSize(stage.clientWidth, stage.clientHeight, false); }
+new ResizeObserver(resize).observe(stage);
+
+const gltfLoader = new GLTFLoader(), texLoader = new THREE.TextureLoader();
+const load = (l, url) => new Promise((ok, bad) => l.load(url, ok, undefined, bad));
+const rad = (d) => d * Math.PI / 180;
+const pick = (a) => a[Math.floor(Math.random() * a.length)];
+
+let flat, mixer, him, headBone, hipsBone, shadow, faceOff, faceNames = [], clips = {}, coat = [];
+const s = { beat: null, place: null, mode: "start", posed: false, heading: 0, want: 0, clip: null, face: "core_neutral",
+            blinkAt: 0, blinkEnd: 0, thoughtAt: Infinity, thoughtOff: 0, altAt: Infinity };
+
+async function boot() {
+  const [flatInfo, names, env, flatGltf, himGltf, atlas, mask] = await Promise.all([
+    fetch("flat.json").then(r => r.json()), fetch("faces.json").then(r => r.json()), fetch("env.json").then(r => r.json()),
+    load(gltfLoader, "flat.glb"), load(gltfLoader, "author.glb"), load(texLoader, "faces.jpg"), load(texLoader, "faces_mask.png"), fetchPlan(),
+  ]);
+  flat = flatInfo; faceNames = names;
+
+  // the same viewpoint the backdrop picture was made from
+  view.fov = flat.camera.vfov; view.aspect = flat.camera.aspect;
+  view.position.fromArray(flat.camera.pos); view.lookAt(new THREE.Vector3().fromArray(flat.camera.look)); view.updateProjectionMatrix();
+
+  // he's lit by the room itself
+  const px = new Uint16Array(env.width * env.height * 4);
+  for (let i = 0, n = env.width * env.height; i < n; i++) {
+    for (let c = 0; c < 3; c++) px[i * 4 + c] = THREE.DataUtils.toHalfFloat(env.rgb[i * 3 + c]);
+    px[i * 4 + 3] = THREE.DataUtils.toHalfFloat(1);
+  }
+  const envTex = new THREE.DataTexture(px, env.width, env.height, THREE.RGBAFormat, THREE.HalfFloatType);
+  envTex.mapping = THREE.EquirectangularReflectionMapping; envTex.colorSpace = THREE.LinearSRGBColorSpace;
+  envTex.magFilter = envTex.minFilter = THREE.LinearFilter; envTex.needsUpdate = true;
+  scene.environment = new THREE.PMREMGenerator(renderer).fromEquirectangular(envTex).texture; scene.environmentIntensity = 3.2;
+  const key = new THREE.DirectionalLight(0xd9dcff, 2.6); key.position.set(-1.5, 4, 6); scene.add(key);
+  scene.add(new THREE.HemisphereLight(0x8f9cff, 0x3a1f4a, 1.4));
+  const rim = new THREE.PointLight(0xff2a9a, 14, 6); rim.position.set(-1.2, 1.3, -1.3); scene.add(rim);
+
+  // the furniture is drawn invisibly, only so it can hide him when he's behind it
+  flatGltf.scene.traverse(o => { if (o.isMesh) { o.material = new THREE.MeshBasicMaterial({ colorWrite: false }); o.renderOrder = -1; } });
+  scene.add(flatGltf.scene);
+
+  him = new THREE.Group(); him.add(himGltf.scene); scene.add(him);
+  atlas.flipY = false; atlas.colorSpace = THREE.SRGBColorSpace; mask.flipY = false;
+  faceOff = { value: new THREE.Vector2(0, 11 / 12) };
+  himGltf.scene.traverse(o => {
+    if (o.isBone && o.name === "mixamorigHead") headBone = o;
+    if (o.isBone && o.name === "mixamorigHips") hipsBone = o;
+    if (!o.isMesh) return;
+    o.frustumCulled = false;
+    for (const m of (Array.isArray(o.material) ? o.material : [o.material])) {
+      if (m.name === "Henry_Neon") {            // the see-through rain jacket
+        m.transmission = 0; m.transparent = true; m.opacity = 0.46; m.depthWrite = false; m.side = THREE.DoubleSide;
+        m.color.set(0xff58c8); m.emissive.set(0xff2aa8); m.emissiveIntensity = 0.28; m.roughness = 0.16; o.renderOrder = 3; coat.push(o);
+      } else if (m.name === "Henry_HeadphoneBlack") { coat.push(o);
+      } else if (m.name === "lambert1") {       // glasses lenses
+        m.transmission = 0; m.transparent = true; m.opacity = 0.28; m.color.set(0x7ff3ff); m.depthWrite = false; o.renderOrder = 2;
+      } else if (m.name === "Boy01_Head_MAT") { // the drawn face, swapped from his sheet of expressions
+        const g = o.geometry;
+        g.setAttribute("faceUv", g.getAttribute("uv1")); g.setAttribute("faceFront", g.getAttribute("color")); g.deleteAttribute("color");
+        m.vertexColors = false;
+        m.onBeforeCompile = (sh) => {
+          sh.uniforms.uAtlas = { value: atlas }; sh.uniforms.uMask = { value: mask }; sh.uniforms.uFaceOff = faceOff;
+          sh.vertexShader = sh.vertexShader
+            .replace("#include <common>", "#include <common>\nattribute vec2 faceUv; attribute vec4 faceFront; varying vec2 vFaceUv; varying float vFaceFront;")
+            .replace("#include <begin_vertex>", "#include <begin_vertex>\nvFaceUv = faceUv; vFaceFront = faceFront.r;");
+          sh.fragmentShader = sh.fragmentShader
+            .replace("#include <common>", "#include <common>\nuniform sampler2D uAtlas; uniform sampler2D uMask; uniform vec2 uFaceOff; varying vec2 vFaceUv; varying float vFaceFront;")
+            .replace("#include <map_fragment>", "#include <map_fragment>\n" +
+              "vec2 fuv = vec2(vFaceUv.x, 1.0 - vFaceUv.y);\n" +
+              "vec2 auv = fuv * vec2(0.125, 1.0 / 12.0) + uFaceOff;\n" +
+              "vec4 faceCol = texture2D(uAtlas, vec2(auv.x, 1.0 - auv.y));\n" +
+              "float faceMix = texture2D(uMask, vec2(fuv.x, 1.0 - fuv.y)).r * vFaceFront;\n" +
+              "diffuseColor.rgb = mix(diffuseColor.rgb, faceCol.rgb, clamp(faceMix, 0.0, 1.0));");
+        };
+        m.needsUpdate = true;
+      }
+    }
+  });
+
+  // a soft shadow under his feet
+  const c = document.createElement("canvas"); c.width = c.height = 128; const x = c.getContext("2d");
+  const gr = x.createRadialGradient(64, 64, 4, 64, 64, 62); gr.addColorStop(0, "rgba(0,0,0,.55)"); gr.addColorStop(1, "rgba(0,0,0,0)");
+  x.fillStyle = gr; x.fillRect(0, 0, 128, 128);
+  shadow = new THREE.Mesh(new THREE.PlaneGeometry(1.1, 0.8), new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(c), transparent: true, depthWrite: false }));
+  shadow.rotation.x = -Math.PI / 2; shadow.position.y = 0.012; scene.add(shadow);
+
+  // his movements; the walk stays on the spot so the page decides where he goes
+  mixer = new THREE.AnimationMixer(himGltf.scene);
+  for (const clip of himGltf.animations) {
+    if (clip.name === "walking") {
+      const t = clip.tracks.find(t => t.name === "mixamorigHips.position");
+      if (t) { const v = t.values, n = v.length / 3; let ax = 0, best = 0;
+        for (let a = 0; a < 3; a++) { const d = Math.abs(v[(n - 1) * 3 + a] - v[a]); if (d > best) { best = d; ax = a; } }
+        for (let i = 0; i < n; i++) v[i * 3 + ax] = v[ax]; }
+    }
+    clips[clip.name] = mixer.clipAction(clip);
+  }
+
+  // start him where he already is, with no walk in
+  const b = currentBeat(); s.beat = b; s.place = b.place;
+  const sp = flat.spots[b.place]; him.position.set(sp.x, 0, sp.z); s.heading = s.want = rad(sp.face);
+  settle(0, true);
+  resize(); el("load").remove();
+  window.__flat = { s, london, currentBeat };
+  setInterval(fetchPlan, REFRESH_MIN * 60000);
+  renderer.setAnimationLoop(tick);
+}
+
+function play(name) {
+  const next = clips[name]; if (!next || s.clip === name) return;
+  next.reset().setLoop(THREE.LoopRepeat, Infinity).fadeIn(FADE).play();
+  if (s.clip && clips[s.clip]) clips[s.clip].fadeOut(FADE);
+  s.clip = name;
+}
+function setFace(name) { const i = Math.max(0, faceNames.indexOf(name)); faceOff.value.set((i % 8) / 8, 1 - (Math.floor(i / 8) + 1) / 12); }
+function think(text) { bubble.textContent = text || ""; bubble.classList.toggle("on", !!text); }
+function describe() {
+  const b = s.beat, t = london().slice(11);
+  caption.textContent = "Peckham · " + t + " · " + (s.mode === "walk" ? "on his feet" : (SAYS[b.doing] || b.doing));
+}
+
+// get up from wherever he's sat or lying, back to the standing spot for that place
+function getUp() {
+  if (!s.posed) return;
+  const sp = flat.spots[s.place]; him.position.set(sp.x, 0, sp.z); s.posed = false;
+  for (const o of coat) o.visible = true;
+}
+function walkTo(place) {
+  getUp(); think(""); s.mode = "walk"; s.target = place; s.face = "core_neutral"; s.thoughtAt = Infinity; s.altAt = Infinity;
+  play("walking"); clips.walking.timeScale = WALK_SPEED / 1.42;
+}
+// take up the beat's position and movement once he's at the right place
+function settle(now, instant) {
+  const b = s.beat, act = ACTS[b.place + "/" + b.doing]; s.mode = "there"; s.place = b.place; s.target = null;
+  if (act.pose) { him.position.set(act.pose.x, act.pose.y, act.pose.z); s.want = rad(act.pose.face); s.posed = true; if (instant) s.heading = s.want; }
+  else { s.want = rad(flat.spots[b.place].face); }
+  for (const o of coat) o.visible = !act.coatOff;
+  play(act.clip); s.face = FACES[b.mood] || "core_neutral";
+  s.thought = b.thought || ""; s.thoughtAt = s.thought ? now + 2 : Infinity; s.thoughtOff = 0;
+  s.altAt = act.alt ? now + 12 + Math.random() * 10 : Infinity;
+}
+
+const tmp = new THREE.Vector3(); let last = 0, lastCheck = 0;
+function tick(ms) {
+  const now = ms / 1000, dt = Math.min(0.05, now - last || 0.016); last = now;
+
+  if (now - lastCheck > 2) {                      // has the plan moved on?
+    lastCheck = now; const b = currentBeat();
+    if (b.at !== s.beat.at || b.place !== s.beat.place || b.doing !== s.beat.doing) {
+      const moved = b.place !== s.beat.place; s.beat = b;
+      if (moved || s.mode === "walk") walkTo(b.place); else { getUp(); settle(now); }
+    } else if (b.thought !== s.beat.thought || b.mood !== s.beat.mood) { s.beat = b; if (s.mode === "there") settle(now); }
+    describe();
+  }
+
+  if (s.mode === "walk") {
+    const t = flat.spots[s.target], dx = t.x - him.position.x, dz = t.z - him.position.z, d = Math.hypot(dx, dz);
+    if (d < 0.04) settle(now);
+    else { s.want = Math.atan2(dx, dz); const step = Math.min(d, WALK_SPEED * dt); him.position.x += dx / d * step; him.position.z += dz / d * step; }
+  } else {
+    const act = ACTS[s.beat.place + "/" + s.beat.doing];
+    if (now > s.thoughtAt) { think(s.thought); s.thoughtOff = now + THOUGHT_SHOW; s.thoughtAt = now + THOUGHT_SHOW + THOUGHT_GAP; }
+    if (s.thoughtOff && now > s.thoughtOff) { think(""); s.thoughtOff = 0; }
+    if (now > s.altAt) { play(s.clip === act.clip ? act.alt : act.clip); s.altAt = now + 10 + Math.random() * 12; }
+  }
+  let dh = s.want - s.heading; dh = Math.atan2(Math.sin(dh), Math.cos(dh));      // turn the short way round
+  s.heading += Math.sign(dh) * Math.min(Math.abs(dh), TURN_SPEED * dt); him.rotation.y = s.heading;
+
+  const quiet = s.mode === "there" && ACTS[s.beat.place + "/" + s.beat.doing].quiet;
+  if (!quiet && now > s.blinkAt) { s.blinkEnd = now + 0.11; s.blinkAt = now + BLINK_EVERY[0] + Math.random() * (BLINK_EVERY[1] - BLINK_EVERY[0]); }
+  setFace(!quiet && now < s.blinkEnd ? "eyes_blink" : s.face);
+
+  mixer.update(dt);
+  if (hipsBone) { hipsBone.getWorldPosition(tmp); shadow.position.x = tmp.x; shadow.position.z = tmp.z; shadow.visible = him.position.y < 0.2; }
+  if (headBone) {                                  // the thought rides above his head
+    headBone.getWorldPosition(tmp); tmp.y += 0.42; tmp.project(view);
+    bubble.style.left = Math.min(86, Math.max(14, (tmp.x * 0.5 + 0.5) * 100)).toFixed(2) + "%";
+    bubble.style.top = Math.max(12, (-tmp.y * 0.5 + 0.5) * 100).toFixed(2) + "%";
+  }
+  renderer.render(scene, view);
+}
+
+boot().catch(e => { console.error(e); el("load").textContent = "the lamp's off for a bit. back soon."; });
+</script>
+</body>
+</html>

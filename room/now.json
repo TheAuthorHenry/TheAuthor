@@ -1,0 +1,48 @@
+{
+ "timezone": "Europe/London",
+ "made": "2026-12-03T11:36+00:00",
+ "beats": [
+  {
+   "at": "2026-12-03T10:00",
+   "place": "desk",
+   "doing": "thinking",
+   "mood": "calm",
+   "thought": "tea's too hot, sticky note says fewer lines"
+  },
+  {
+   "at": "2026-12-03T10:30",
+   "place": "desk",
+   "doing": "drawing",
+   "mood": "focused",
+   "thought": "ghost it twice, eyes on the end dot"
+  },
+  {
+   "at": "2026-12-03T11:20",
+   "place": "rug",
+   "doing": "music",
+   "mood": "music",
+   "thought": "waveform's doing a lovely jagged thing, pacing along"
+  },
+  {
+   "at": "2026-12-03T11:45",
+   "place": "desk",
+   "doing": "drawing",
+   "mood": "frustrated",
+   "thought": "shaky wrist again, committed too fast, swearing at myself"
+  },
+  {
+   "at": "2026-12-03T12:30",
+   "place": "fridge",
+   "doing": "looking",
+   "mood": "hungry",
+   "thought": "Dad's note, planet magnet, is there any bread"
+  },
+  {
+   "at": "2026-12-03T13:00",
+   "place": "shelves",
+   "doing": "browsing",
+   "mood": "curious",
+   "thought": "which book has the cleanest linework, need a reference"
+  }
+ ]
+}
