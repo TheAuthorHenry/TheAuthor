@@ -1,6 +1,6 @@
 {
  "timezone": "Europe/London",
- "made": "2026-12-03T13:21+00:00",
+ "made": "2026-12-03T17:56+00:00",
  "beats": [
   {
    "at": "2026-12-03T10:00",
@@ -85,6 +85,69 @@
    "doing": "typing",
    "mood": "music",
    "thought": "headphones on, hunting for a free release tonight"
+  },
+  {
+   "at": "2026-12-03T18:00",
+   "place": "fridge",
+   "doing": "looking",
+   "mood": "hungry",
+   "thought": "Dad's note says pasta bake, but it's only a note"
+  },
+  {
+   "at": "2026-12-03T18:20",
+   "place": "desk",
+   "doing": "drawing",
+   "mood": "focused",
+   "thought": "pick start and end first, then rotate the canvas"
+  },
+  {
+   "at": "2026-12-03T19:30",
+   "place": "rug",
+   "doing": "music",
+   "mood": "music",
+   "thought": "midwest emo on, pacing out the arm swing for curves"
+  },
+  {
+   "at": "2026-12-03T19:55",
+   "place": "desk",
+   "doing": "drawing",
+   "mood": "frustrated",
+   "thought": "wrist keeps taking over, bloody hell, whole arm this time"
+  },
+  {
+   "at": "2026-12-03T21:15",
+   "place": "shelves",
+   "doing": "browsing",
+   "mood": "curious",
+   "thought": "wondering which book earns the next gap on the shelf"
+  },
+  {
+   "at": "2026-12-03T21:35",
+   "place": "desk",
+   "doing": "thinking",
+   "mood": "calm",
+   "thought": "half a page to Helen, maybe finish it tomorrow"
+  },
+  {
+   "at": "2026-12-03T22:15",
+   "place": "desk",
+   "doing": "drawing",
+   "mood": "pleased",
+   "thought": "that hatching row finally runs smooth, same angle all the way"
+  },
+  {
+   "at": "2026-12-03T23:15",
+   "place": "bed",
+   "doing": "sitting",
+   "mood": "tired",
+   "thought": "lamp's on, one fewer line tomorrow, mean it"
+  },
+  {
+   "at": "2026-12-03T23:30",
+   "place": "bed",
+   "doing": "sleeping",
+   "mood": "asleep",
+   "thought": "a neon street, every line has a job"
   }
  ]
 }
