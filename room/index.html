@@ -17,6 +17,20 @@
             font-size: 21px; line-height: 1.12; box-shadow: 0 5px 8px rgba(0,0,0,.28); overflow-wrap: anywhere; }
   .postit time { display:block; font-family: "Space Mono", ui-monospace, monospace; font-weight:400; font-size:10px; opacity:.55; margin-top:8px; }
   .door .empty { color:#17152b; font-size:13px; opacity:.7; align-self:center; }
+  .case { background: #3a1c10; padding: 12px 12px 4px; }
+  .case h3 { margin: 0 0 4px 2px; font-size: 10px; font-weight: 400; letter-spacing: .12em; text-transform: uppercase; color: #e9d9c4; opacity: .6; }
+  .case .row { display:flex; gap:3px; align-items:flex-end; min-height: 128px; padding: 6px 6px 0; margin-bottom: 10px; background: #24100a;
+               border-bottom: 8px solid #6a3318; overflow-x: auto; }
+  .case .row p { margin: auto; font-size: 12px; color:#e9d9c4; opacity:.5; }
+  .spine { flex: 0 0 auto; writing-mode: vertical-rl; min-width: 34px; height: 118px; padding: 8px 4px; border: 0; border-radius: 2px 2px 0 0;
+           font: inherit; font-size: 11px; line-height: 1.1; color: #14122a; text-align: left; overflow: hidden; cursor: pointer; }
+  .spine[aria-pressed="true"] { outline: 3px solid var(--lime); outline-offset: -3px; }
+  .spine:focus-visible { outline: 3px solid var(--paper); outline-offset: -3px; }
+  .about { padding: 12px 16px 4px; min-height: 84px; }
+  .about h4 { margin: 0 0 4px; font-size: 14px; font-weight: 400; color: var(--paper); }
+  .about p { font-size: 13px; line-height: 1.45; opacity: .85; margin: 0 0 8px; }
+  .about a { color: var(--cyan); font-size: 13px; }
+  .about small { display:block; font-size: 10px; opacity: .5; margin-bottom: 6px; }
   :root { --ink:#0b0a1c; --neon:#ff3fa4; --cyan:#48e5f0; --lime:#c8ff3d; --paper:#f1ecdf; }
   * { box-sizing: border-box; }
   html, body { margin:0; background:var(--ink); color:var(--paper); font-family: "Space Mono", ui-monospace, Menlo, Consolas, monospace; }
@@ -24,7 +38,12 @@
   h1 { font-size: 14px; font-weight: 400; letter-spacing: .06em; margin: 2px 0 10px; }
   h1 a { color: var(--lime); text-decoration: none; }
   #stage { position: relative; width: 100%; aspect-ratio: 16 / 9; background:#0d0c24; border-radius: 10px; overflow: hidden; }
-  #stage img, #stage canvas { position:absolute; inset:0; width:100%; height:100%; display:block; }
+  #stage img, #stage canvas, #murk { position:absolute; inset:0; width:100%; height:100%; display:block; }
+  #stage img { opacity: 0; transition: opacity 2.5s linear; }
+  #stage img.on { opacity: 1; }
+  #murk { background: #39445c; mix-blend-mode: multiply; opacity: 0; transition: opacity 2.5s linear; pointer-events: none; }
+  #credit { font-size: 10px; opacity: .4; margin-top: 14px; }
+  #credit a { color: inherit; }
   #bubble { position:absolute; transform: translate(-50%, -100%); width: max-content; max-width: min(42%, 260px); padding: 7px 11px 8px;
             border-radius: 14px; background: var(--paper); color: #17152b; font-size: clamp(10px, 1.6vw, 15px); line-height: 1.3;
             text-wrap: balance; box-shadow: 0 4px 0 rgba(0,0,0,.35); opacity:0; transition: opacity .35s; pointer-events:none; }
@@ -64,13 +83,17 @@
 <main>
   <h1><a href="../">the Author</a> · at home</h1>
   <div id="stage">
-    <img id="backdrop" src="backdrop.jpg" alt="A studio flat in Peckham at night: bookcase, bed, a desk under the window, a fridge.">
+    <img id="backdrop" class="on" src="backdrop.jpg" alt="A studio flat in Peckham: bookcase, bed, a desk under the window, a fridge.">
+    <img id="backdrop-dusk" src="backdrop_dusk.jpg" alt="">
+    <img id="backdrop-day" src="backdrop_day.jpg" alt="">
+    <div id="murk"></div>
     <canvas id="gl"></canvas>
     <div id="bubble" aria-live="polite"></div>
     <div id="load">putting the kettle on…</div>
   </div>
   <div id="caption"></div>
   <div id="things" hidden><span>look closer:</span></div>
+  <div id="credit"><a href="https://open-meteo.com/">Weather data by Open-Meteo.com</a> (CC BY 4.0)</div>
 </main>
 
 <dialog id="closer" closedby="any" aria-labelledby="closer-title">
@@ -136,12 +159,13 @@ function london() {
 }
 const hoursBetween = (a, b) => (Date.parse(b + ":00Z") - Date.parse(a + ":00Z")) / 3600000;
 
-let plan = [], things = { fridge: [], tidied: [] };
+let sky = { sun: {}, hours: [] };
+let plan = [], things = { fridge: [], tidied: [], shelves: [] };
 async function fetchPlan() {
   const t = "?t=" + Math.floor(Date.now() / 60000);
-  try { const r = await fetch("now.json" + t, { cache: "no-store" }); if (r.ok) plan = (await r.json()).beats || []; }
+  try { const r = await fetch("now.json" + t, { cache: "no-store" }); if (r.ok) { const j = await r.json(); plan = j.beats || []; sky = { sun: (j.sky && j.sky.sun) || {}, hours: (j.sky && j.sky.hours) || [] }; } }
   catch (e) { /* keep the plan we have */ }
-  try { const r = await fetch("things.json" + t, { cache: "no-store" }); if (r.ok) { const j = await r.json(); things = { fridge: j.fridge || [], tidied: j.tidied || [] }; } }
+  try { const r = await fetch("things.json" + t, { cache: "no-store" }); if (r.ok) { const j = await r.json(); things = { fridge: j.fridge || [], tidied: j.tidied || [], shelves: j.shelves || [] }; } }
   catch (e) { /* keep what we have */ }
 }
 // Dad's notes: on the door until a tidy-up has happened since they went up, then in the shoebox
@@ -171,6 +195,7 @@ const THINGS = [
     text: "Neon. On most of the night.",
     art: '<svg class="art" viewBox="0 0 400 400" role="img" aria-label="A lime green neon star on a dark round board"><defs><filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="9" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs><rect width="400" height="400" fill="#141230"/><circle cx="200" cy="200" r="170" fill="#0d1612"/><path d="M200 70 232 158 326 160 251 216 278 306 200 252 122 306 149 216 74 160 168 158Z" fill="none" stroke="#c8ff3d" stroke-width="9" stroke-linejoin="round" filter="url(#glow)"/></svg>' },
   { id: "fridge", name: "the fridge", box: [2.45, 3.15, 0.25, 1.68, -0.92], title: "The fridge", notes: "door" },
+  { id: "bookcase", name: "the bookcase", box: [-3.25, -2.35, 0.10, 1.95, -1.26], title: "The bookcase", shelves: true },
   { id: "shoebox", name: "the shoebox", box: [-3.12, -2.66, 0.56, 0.78, -1.28], title: "The shoebox", notes: "box", onlyWith: "box" },
   { id: "board", name: "the drawing board", box: [0.82, 1.50, 0.80, 1.24, -1.30], title: "The drawing board",
     text: "Page one. Three panels, nothing in them yet.",
@@ -191,9 +216,40 @@ function postits(notes, boxed) {              // the notes, big enough to read
   }
   return wrap;
 }
+const SPINE_COLOURS = ["#e85aa6", "#5fd2cc", "#c8ff3d", "#f3d36b", "#8f9cff", "#f1ecdf", "#ff8a5c"];
+function bookcase() {                         // the shelves up close: plain spines, pick one to read about it
+  const wrap = document.createElement("div"), about = document.createElement("div"); about.className = "about";
+  const pickOne = (b, btn) => {
+    wrap.querySelectorAll(".spine").forEach(x => x.setAttribute("aria-pressed", x === btn ? "true" : "false"));
+    about.replaceChildren();
+    const h = document.createElement("h4"); h.textContent = b.title; about.appendChild(h);
+    if (b.added) { const d = document.createElement("small"); d.textContent = "on the shelf since " + niceDate(b.added); about.appendChild(d); }
+    if (b.line) { const p = document.createElement("p"); p.textContent = b.line; about.appendChild(p); }
+    if (b.link) { const a = document.createElement("a"); a.href = b.link; a.target = "_blank"; a.rel = "noopener noreferrer"; a.textContent = "the publisher's page ↗"; about.appendChild(a); }
+  };
+  const box = document.createElement("div"); box.className = "case"; let first = null;
+  for (const shelf of ["top", "middle", "bottom"]) {
+    const h = document.createElement("h3"); h.textContent = shelf + " shelf"; box.appendChild(h);
+    const row = document.createElement("div"); row.className = "row";
+    const here = things.shelves.filter(b => b.shelf === shelf);
+    if (!here.length) { const p = document.createElement("p"); p.textContent = "nothing new here yet"; row.appendChild(p); }
+    for (const b of here) {
+      const btn = document.createElement("button"); btn.type = "button"; btn.className = "spine"; btn.textContent = b.title;
+      const k = hash(b.title); btn.style.background = SPINE_COLOURS[k % SPINE_COLOURS.length]; btn.style.height = (104 + (k >>> 4) % 18) + "px";
+      btn.setAttribute("aria-pressed", "false"); btn.onclick = () => pickOne(b, btn); row.appendChild(btn); first = first || [b, btn];
+    }
+    box.appendChild(row);
+  }
+  wrap.appendChild(box); wrap.appendChild(about);
+  if (first) pickOne(...first); else { const p = document.createElement("p"); p.textContent = "The shelves are still half empty."; about.appendChild(p); }
+  return wrap;
+}
 function lookCloser(t) {
   const art = el("closer-art"); art.replaceChildren();
-  if (t.notes) {
+  if (t.shelves) {
+    const n = things.shelves.length; art.appendChild(bookcase());
+    el("closer-text").textContent = n ? n + (n === 1 ? " thing" : " things") + " on the shelves so far. Pick a spine." : "Nothing new on the shelves yet.";
+  } else if (t.notes) {
     const n = notesNow()[t.notes]; art.appendChild(postits(n, t.notes === "box"));
     el("closer-text").textContent = t.notes === "door"
       ? (n.length ? n.length + (n.length === 1 ? " note" : " notes") + " from Dad." : "No notes at the moment.")
@@ -224,6 +280,23 @@ function placeThings() {
   list.hidden = false;
 }
 
+// spines on the bookcase in the room: one plain block for each thing, filling each shelf from the left
+const SHELF_SPACE = { top: [-3.03, -2.42, 1.48], middle: [-3.18, -2.72, 1.02], bottom: [-2.82, -2.42, 0.10] };   // from x, to x, shelf height
+const spines = new THREE.Group(); let spineKey = null;
+function showSpines() {
+  const key = things.shelves.map(b => b.shelf + b.title).join("|");
+  if (key === spineKey) return; spineKey = key;
+  for (const m of [...spines.children]) { spines.remove(m); m.geometry.dispose(); m.material.dispose(); }
+  const at = { top: SHELF_SPACE.top[0], middle: SHELF_SPACE.middle[0], bottom: SHELF_SPACE.bottom[0] };
+  for (const b of things.shelves) {
+    const [, to, base] = SHELF_SPACE[b.shelf] || SHELF_SPACE.middle, k = hash(b.title);
+    const w = 0.030 + (k % 4) * 0.005, h = 0.25 + ((k >>> 4) % 6) * 0.014, shelf = SHELF_SPACE[b.shelf] ? b.shelf : "middle";
+    if (at[shelf] + w > to) continue;                                    // shelf's full; it still shows in the close-up
+    const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, 0.20), new THREE.MeshBasicMaterial({ color: new THREE.Color(SPINE_COLOURS[k % SPINE_COLOURS.length]).multiplyScalar(0.34), toneMapped: false }));
+    m.position.set(at[shelf] + w / 2, base + h / 2, -1.41); spines.add(m); at[shelf] += w + 0.004;
+  }
+}
+
 // the notes themselves, small, on the fridge door in the room
 const doorNotes = new THREE.Group(); let doorKey = null;
 function showNotes() {
@@ -239,6 +312,88 @@ function showNotes() {
     m.rotation.z = ((((h >>> 3) % 9) - 4) * 0.8) * Math.PI / 180;
     doorNotes.add(m);
   });
+}
+
+// ------------------------------------------------------------------ the sky outside, by the clock and the weather
+const WEATHER = {   // kind: [cloud 0-1, rain, snow, fog, what the caption says]
+  clear: [0.05, 0, 0, 0, "clear out"], partly: [0.45, 0, 0, 0, "bits of cloud"], cloudy: [0.95, 0, 0, 0, "grey out"], fog: [0.6, 0, 0, 1, "foggy"],
+  drizzle: [0.9, 0.45, 0, 0.15, "drizzling"], rain: [1, 1, 0, 0.1, "raining"], snow: [1, 0, 1, 0.2, "snowing"], storm: [1, 1, 0, 0.1, "thunder"] };
+const mins = (hm) => +hm.slice(0, 2) * 60 + +hm.slice(3, 5);
+const ramp = (x, a, b) => Math.min(1, Math.max(0, (x - a) / (b - a)));
+function skyNow() {
+  const now = london(), m = mins(now.slice(11)), sun = sky.sun[now.slice(0, 10)] || ["07:30", "17:00"];
+  const up = mins(sun[0]), down = mins(sun[1]);
+  const day = Math.min(ramp(m, up - 35, up + 35), 1 - ramp(m, down - 40, down + 35));       // 0 at night, 1 in daylight
+  const glow = Math.max(1 - Math.abs(m - up) / 45, 1 - Math.abs(m - (down - 5)) / 50, 0);   // sunrise and sunset colour
+  const forced = params.get("weather");
+  const hour = sky.hours.find(h => h.at.slice(0, 13) === now.slice(0, 13));
+  const kind = WEATHER[forced] ? forced : (hour ? hour.kind : "clear");
+  const w = WEATHER[kind] || WEATHER.clear, cloud = hour && !WEATHER[forced] && kind !== "fog" ? Math.max(w[0] * 0.6, hour.cloud / 100) : w[0];
+  return { day, glow, kind, cloud, rain: w[1], snow: w[2], fog: w[3], says: w[4] };
+}
+const skyMat = new THREE.ShaderMaterial({
+  uniforms: { uTime: { value: 0 }, uDay: { value: 0 }, uGlow: { value: 0 }, uCloud: { value: 0 }, uRain: { value: 0 }, uSnow: { value: 0 }, uFog: { value: 0 }, uFlash: { value: 0 } },
+  vertexShader: "varying vec2 vUv; void main() { vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }",
+  fragmentShader: [
+    "precision highp float; varying vec2 vUv;",
+    "uniform float uTime, uDay, uGlow, uCloud, uRain, uSnow, uFog, uFlash;",
+    "float hash(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }",
+    "float noise(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f);",
+    "  return mix(mix(hash(i), hash(i + vec2(1, 0)), f.x), mix(hash(i + vec2(0, 1)), hash(i + vec2(1, 1)), f.x), f.y); }",
+    "float fbm(vec2 p) { float v = 0.0, a = 0.5; for (int i = 0; i < 4; i++) { v += a * noise(p); p *= 2.03; a *= 0.5; } return v; }",
+    "void main() {",
+    "  vec2 uv = vUv; float asp = 0.96;",
+    "  vec3 col = mix(mix(vec3(0.05, 0.06, 0.17), vec3(0.012, 0.018, 0.07), uv.y), mix(vec3(0.66, 0.82, 0.97), vec3(0.24, 0.50, 0.92), uv.y), uDay);",
+    "  col = mix(col, vec3(0.50, 0.28, 0.48), uGlow * 0.35) + uGlow * vec3(1.0, 0.42, 0.22) * pow(1.0 - uv.y, 2.2) * 0.85;",
+    "  float clear = 1.0 - uCloud;",
+    "  col += step(0.9965, hash(floor(uv * vec2(70.0, 74.0)))) * (1.0 - uDay) * clear * 0.9;",
+    "  float dm = distance(uv * vec2(asp, 1.0), vec2(0.80 * asp, 0.80));",
+    "  col = mix(col, vec3(0.96, 0.93, 0.80), smoothstep(0.075, 0.063, dm) * (1.0 - uDay) * (0.15 + 0.85 * clear));",
+    "  float ds = distance(uv * vec2(asp, 1.0), vec2(0.27 * asp, 0.78 - 0.45 * uGlow));",
+    "  col += vec3(1.0, 0.93, 0.70) * smoothstep(0.16, 0.03, ds) * uDay * (0.1 + 0.9 * clear);",
+    "  float n = fbm(uv * vec2(2.6, 4.4) + vec2(uTime * 0.012, 0.0));",
+    "  float cl = smoothstep(0.78 - uCloud * 0.70, 1.02 - uCloud * 0.62, n + 0.12);",
+    "  vec3 cc = mix(vec3(0.09, 0.09, 0.16), vec3(0.86, 0.88, 0.92), uDay); cc = mix(cc, vec3(0.42, 0.44, 0.50), uRain * uDay * 0.75);",
+    "  cc += uGlow * vec3(0.55, 0.20, 0.16) * (1.0 - uv.y);",
+    "  col = mix(col, cc, cl * 0.94);",
+    "  vec3 mist = mix(vec3(0.15, 0.15, 0.22), vec3(0.78, 0.80, 0.83), uDay);",
+    "  col = mix(col, mist, uFog * 0.72);",
+    "  float x = uv.x; float roof = 0.20 + 0.13 * step(0.25, x) - 0.09 * step(0.47, x) + 0.17 * step(0.64, x) - 0.15 * step(0.87, x);",
+    "  if (uv.y < roof) {",
+    "    vec3 b = mix(vec3(0.014, 0.014, 0.035), vec3(0.20, 0.21, 0.27), uDay) + uGlow * vec3(0.10, 0.03, 0.06);",
+    "    vec2 g = uv * vec2(24.0, 20.0); float lit = step(0.78, hash(floor(g) + 3.0)) * step(0.3, fract(g.x)) * step(0.35, fract(g.y)) * step(uv.y, roof - 0.03);",
+    "    b += lit * vec3(1.0, 0.72, 0.30) * (1.0 - uDay * 0.96);",
+    "    col = mix(b, mist, uFog * 0.5);",
+    "  }",
+    "  float lane = floor(uv.x * 46.0 + uv.y * 7.0);",
+    "  float streak = step(0.55, fract(uv.y * 2.4 + uTime * (2.2 + hash(vec2(lane, 2.0))) + hash(vec2(lane, 1.0)))) * step(0.86, fract(uv.x * 46.0 + uv.y * 7.0)) * step(0.35, hash(vec2(lane, 7.0)));",
+    "  col += streak * uRain * mix(0.16, 0.26, uDay);",
+    "  vec2 q = uv * vec2(22.0, 17.0); q.y += uTime * 0.55; q.x += sin(uTime * 0.6 + floor(q.y) * 1.7) * 0.25;",
+    "  col += smoothstep(0.16, 0.02, length(fract(q) - 0.5)) * step(0.55, hash(floor(q))) * uSnow * 0.85;",
+    "  col += uFlash * vec3(0.55, 0.58, 0.70);",
+    "  gl_FragColor = vec4(col * 0.94, 1.0);",
+    "}"].join("\n"),
+});
+const skyPane = new THREE.Mesh(new THREE.PlaneGeometry(1.20, 1.25), skyMat); skyPane.position.set(1.35, 1.725, -1.575);
+let keyLight, hemiLight, rimLight, flashAt = 0;
+const lerp = (a, b, t) => a + (b - a) * t;
+function showSky(now, dt) {
+  const k = skyNow(), u = skyMat.uniforms, ease = Math.min(1, dt * 0.8);
+  u.uTime.value = now;
+  for (const [name, v] of [["uDay", k.day], ["uGlow", k.glow], ["uCloud", k.cloud], ["uRain", k.rain], ["uSnow", k.snow], ["uFog", k.fog]]) u[name].value = lerp(u[name].value, v, s.skyReady ? ease : 1);
+  if (k.kind === "storm" && now > flashAt) { u.uFlash.value = 1; flashAt = now + 4 + Math.random() * 9; }
+  u.uFlash.value = Math.max(0, u.uFlash.value - dt * 3.5);
+  // the room's own light follows: night, dusk or dawn, day
+  const dusk = Math.min(1, k.glow * 1.6) * (1 - k.day * 0.5), day = k.day * (1 - dusk * 0.6);
+  el("backdrop-day").classList.toggle("on", day > 0.5); el("backdrop-dusk").classList.toggle("on", day <= 0.5 && dusk > 0.35);
+  el("murk").style.opacity = (k.day * Math.max(k.cloud - 0.3, 0) * 0.5 + k.fog * 0.12).toFixed(3);
+  if (keyLight) {
+    const dim = 1 - 0.35 * k.cloud * k.day;
+    scene.environmentIntensity = lerp(3.2, 5.2, k.day) * dim;
+    keyLight.intensity = lerp(2.6, 4.2, k.day) * dim; keyLight.color.setRGB(lerp(0.85, 1.0, k.day), lerp(0.86, lerp(0.96, 0.72, dusk), k.day + dusk * 0.5), lerp(1.0, lerp(0.88, 0.5, dusk), Math.max(k.day, dusk)));
+    hemiLight.intensity = lerp(1.4, 2.6, k.day) * dim; rimLight.intensity = lerp(14, 3, k.day);
+  }
+  s.skyReady = true; return k;
 }
 
 const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
@@ -280,9 +435,10 @@ async function boot() {
   envTex.mapping = THREE.EquirectangularReflectionMapping; envTex.colorSpace = THREE.LinearSRGBColorSpace;
   envTex.magFilter = envTex.minFilter = THREE.LinearFilter; envTex.needsUpdate = true;
   scene.environment = new THREE.PMREMGenerator(renderer).fromEquirectangular(envTex).texture; scene.environmentIntensity = 3.2;
-  const key = new THREE.DirectionalLight(0xd9dcff, 2.6); key.position.set(-1.5, 4, 6); scene.add(key);
-  scene.add(new THREE.HemisphereLight(0x8f9cff, 0x3a1f4a, 1.4));
-  const rim = new THREE.PointLight(0xff2a9a, 14, 6); rim.position.set(-1.2, 1.3, -1.3); scene.add(rim);
+  keyLight = new THREE.DirectionalLight(0xd9dcff, 2.6); keyLight.position.set(-1.5, 4, 6); scene.add(keyLight);
+  hemiLight = new THREE.HemisphereLight(0x8f9cff, 0x3a1f4a, 1.4); scene.add(hemiLight);
+  rimLight = new THREE.PointLight(0xff2a9a, 14, 6); rimLight.position.set(-1.2, 1.3, -1.3); scene.add(rimLight);
+  scene.add(skyPane);
 
   // the furniture is drawn invisibly, only so it can hide him when he's behind it
   flatGltf.scene.traverse(o => { if (o.isMesh) { o.material = new THREE.MeshBasicMaterial({ colorWrite: false }); o.renderOrder = -1; } });
@@ -349,7 +505,7 @@ async function boot() {
   const b = currentBeat(); s.beat = b; s.place = b.place;
   const sp = flat.spots[b.place]; him.position.set(sp.x, 0, sp.z); s.heading = s.want = rad(sp.face);
   settle(0, true);
-  resize(); el("load").remove(); placeThings(); scene.add(doorNotes); showNotes();
+  resize(); el("load").remove(); placeThings(); scene.add(doorNotes); showNotes(); scene.add(spines); showSpines();
   window.__flat = { s, london, currentBeat };
   setInterval(fetchPlan, REFRESH_MIN * 60000);
   renderer.setAnimationLoop(tick);
@@ -365,7 +521,7 @@ function setFace(name) { const i = Math.max(0, faceNames.indexOf(name)); faceOff
 function think(text) { bubble.textContent = text || ""; bubble.classList.toggle("on", !!text); }
 function describe() {
   const b = s.beat, t = london().slice(11);
-  caption.textContent = "Peckham · " + t + " · " + (s.mode === "walk" ? "on his feet" : (SAYS[b.doing] || b.doing));
+  caption.textContent = "Peckham · " + t + " · " + (s.says ? s.says + " · " : "") + (s.mode === "walk" ? "on his feet" : (SAYS[b.doing] || b.doing));
 }
 
 // get up from wherever he's sat or lying, back to the standing spot for that place
@@ -399,7 +555,7 @@ function tick(ms) {
       const moved = b.place !== s.beat.place; s.beat = b;
       if (moved || s.mode === "walk") walkTo(b.place); else { getUp(); settle(now); }
     } else if (b.thought !== s.beat.thought || b.mood !== s.beat.mood) { s.beat = b; if (s.mode === "there") settle(now); }
-    describe(); showNotes();
+    describe(); showNotes(); showSpines();
   }
 
   if (s.mode === "walk") {
@@ -419,6 +575,7 @@ function tick(ms) {
   if (!quiet && now > s.blinkAt) { s.blinkEnd = now + 0.11; s.blinkAt = now + BLINK_EVERY[0] + Math.random() * (BLINK_EVERY[1] - BLINK_EVERY[0]); }
   setFace(!quiet && now < s.blinkEnd ? "eyes_blink" : s.face);
 
+  const outside = showSky(now, dt); s.says = outside.says;
   mixer.update(dt);
   if (hipsBone) { hipsBone.getWorldPosition(tmp); shadow.position.x = tmp.x; shadow.position.z = tmp.z; shadow.visible = him.position.y < 0.2; }
   if (headBone) {                                  // the thought rides above his head
