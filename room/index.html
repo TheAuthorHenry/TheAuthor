@@ -8,6 +8,15 @@
 <title>the Author · at home</title>
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <style>
+  @font-face { font-family: "Caveat"; src: url("../fonts/caveat-latin-700-normal.woff2") format("woff2"); font-weight: 700; font-display: swap; }
+  @font-face { font-family: "Space Mono"; src: url("../fonts/space-mono-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+  .door { display:flex; flex-wrap:wrap; gap:14px 12px; justify-content:center; align-content:flex-start; align-items:flex-start; padding: 22px 16px 18px; min-height: 180px;
+          background: linear-gradient(#8f93a0, #7b7f8c); }
+  .door.box { background: linear-gradient(#cfc7b4, #b9b09c); }
+  .postit { width: min(44%, 210px); min-height: 96px; padding: 12px 12px 14px; color:#1d1a2e; font-family: "Caveat", "Comic Sans MS", cursive; font-weight:700;
+            font-size: 21px; line-height: 1.12; box-shadow: 0 5px 8px rgba(0,0,0,.28); overflow-wrap: anywhere; }
+  .postit time { display:block; font-family: "Space Mono", ui-monospace, monospace; font-weight:400; font-size:10px; opacity:.55; margin-top:8px; }
+  .door .empty { color:#17152b; font-size:13px; opacity:.7; align-self:center; }
   :root { --ink:#0b0a1c; --neon:#ff3fa4; --cyan:#48e5f0; --lime:#c8ff3d; --paper:#f1ecdf; }
   * { box-sizing: border-box; }
   html, body { margin:0; background:var(--ink); color:var(--paper); font-family: "Space Mono", ui-monospace, Menlo, Consolas, monospace; }
@@ -24,6 +33,27 @@
   #bubble.on { opacity: 1; }
   #load { position:absolute; inset:0; display:grid; place-items:center; font-size:13px; color:var(--cyan); background:#0d0c24; }
   #caption { font-size:12px; opacity:.65; margin-top:10px; min-height:1.3em; }
+  .spot { position:absolute; transform: translate(-50%, -50%); min-width:44px; min-height:44px; padding:0; border:0; border-radius:8px;
+          background: transparent; cursor: zoom-in; -webkit-tap-highlight-color: transparent; }
+  .spot:hover { box-shadow: inset 0 0 0 2px rgba(200,255,61,.55); }
+  .spot:focus-visible { outline: 3px solid var(--lime); outline-offset: 2px; }
+  #things { display:flex; flex-wrap:wrap; gap:6px 8px; align-items:center; margin-top:10px; font-size:12px; }
+  #things span { opacity:.55; }
+  #things button { font: inherit; color: var(--paper); background: transparent; border:1px solid rgba(241,236,223,.28); border-radius:999px;
+          padding: 8px 12px; min-height: 36px; cursor:pointer; }
+  #things button:hover { border-color: var(--lime); color: var(--lime); }
+  #things button:focus-visible { outline: 3px solid var(--lime); outline-offset: 2px; }
+  dialog#closer { width: min(92vw, 560px); max-height: 90dvh; padding: 0; border: 0; border-radius: 14px; background: #15132e; color: var(--paper);
+          box-shadow: 0 18px 60px rgba(0,0,0,.6); overflow: auto; }
+  dialog#closer:modal { overscroll-behavior: contain; }
+  dialog#closer::backdrop { background: rgba(6,5,18,.72); overflow: hidden; overscroll-behavior: contain; }
+  #closer .art { display:block; width:100%; height:auto; max-height: 64dvh; background:#0d0c24; }
+  #closer .words { position: sticky; bottom: 0; background: #15132e; padding: 12px 16px 16px; display:flex; gap:12px; align-items:flex-start; justify-content:space-between; }
+  #closer h2 { margin:0 0 4px; font-size:15px; font-weight:400; color: var(--lime); }
+  #closer p { margin:0; font-size:13px; line-height:1.45; opacity:.8; }
+  #closer form button { font: inherit; font-size:12px; color: var(--paper); background: transparent; border:1px solid rgba(241,236,223,.35);
+          border-radius:999px; padding: 9px 14px; min-height: 40px; cursor:pointer; white-space:nowrap; }
+  #closer form button:focus-visible { outline: 3px solid var(--lime); outline-offset: 2px; }
   @media (prefers-reduced-motion: reduce) { #bubble { transition:none; } }
 </style>
 <script type="importmap">
@@ -40,7 +70,16 @@
     <div id="load">putting the kettle on…</div>
   </div>
   <div id="caption"></div>
+  <div id="things" hidden><span>look closer:</span></div>
 </main>
+
+<dialog id="closer" closedby="any" aria-labelledby="closer-title">
+  <div id="closer-art"></div>
+  <div class="words">
+    <div><h2 id="closer-title"></h2><p id="closer-text"></p></div>
+    <form method="dialog"><button autofocus>close</button></form>
+  </div>
+</dialog>
 
 <script type="module">
 import * as THREE from "three";
@@ -63,6 +102,7 @@ const ACTS = {
   "bed/sleeping":   { clip: "sleeping_idle",      pose: { x: -1.05, y: 0.46, z: -1.10, face: 0 }, coatOff: true, quiet: true },
   "bed/sitting":    { clip: "sitting_idle",       pose: { x: -1.00, y: -0.05, z: -0.70, face: 0 } },
   "fridge/looking": { clip: "opening",            alt: "idle" },
+  "fridge/tidying": { clip: "opening",            alt: "looking_around" },
   "rug/music":      { clip: "listening_to_music", alt: "idle" },
   "rug/pacing":     { clip: "thinking",           alt: "looking_around" },
   "shelves/browsing": { clip: "looking_around",   alt: "thinking" },
@@ -72,7 +112,7 @@ const FACES = { calm: "daily_content", happy: "core_soft_smile", focused: "work_
   shy: "shy_shy_smile", worried: "shy_nervous", grumpy: "daily_grumpy", bored: "core_bored", curious: "work_reading", frustrated: "work_frustrated",
   sad: "core_sad", eureka: "work_eureka", music: "daily_music" };
 const SAYS = { drawing: "drawing", typing: "typing", thinking: "thinking", sleeping: "asleep", sitting: "sitting on the bed",
-  looking: "staring into the fridge", music: "listening to something", pacing: "pacing about", browsing: "at the bookcase" };
+  looking: "staring into the fridge", tidying: "clearing the fridge door", music: "listening to something", pacing: "pacing about", browsing: "at the bookcase" };
 // his usual day, for when there's no plan to follow
 const USUAL = [["00:00", "bed", "sleeping", "asleep"], ["08:40", "fridge", "looking", "sleepy"], ["09:00", "rug", "music", "calm"],
   ["10:00", "desk", "typing", "focused"], ["11:30", "shelves", "browsing", "curious"], ["12:00", "desk", "thinking", "daydreaming"],
@@ -96,10 +136,19 @@ function london() {
 }
 const hoursBetween = (a, b) => (Date.parse(b + ":00Z") - Date.parse(a + ":00Z")) / 3600000;
 
-let plan = [];
+let plan = [], things = { fridge: [], tidied: [] };
 async function fetchPlan() {
-  try { const r = await fetch("now.json?t=" + Math.floor(Date.now() / 60000), { cache: "no-store" }); if (r.ok) plan = (await r.json()).beats || []; }
+  const t = "?t=" + Math.floor(Date.now() / 60000);
+  try { const r = await fetch("now.json" + t, { cache: "no-store" }); if (r.ok) plan = (await r.json()).beats || []; }
   catch (e) { /* keep the plan we have */ }
+  try { const r = await fetch("things.json" + t, { cache: "no-store" }); if (r.ok) { const j = await r.json(); things = { fridge: j.fridge || [], tidied: j.tidied || [] }; } }
+  catch (e) { /* keep what we have */ }
+}
+// Dad's notes: on the door until a tidy-up has happened since they went up, then in the shoebox
+function notesNow() {
+  const now = london(), done = things.tidied.filter(t => t <= now), last = done.length ? done[done.length - 1] : "";
+  const up = things.fridge.filter(n => n.at <= now);
+  return { door: up.filter(n => n.at >= last), box: up.filter(n => n.at < last) };
 }
 function currentBeat() {
   const now = london(); let best = null;
@@ -108,6 +157,88 @@ function currentBeat() {
   const hm = now.slice(11); let u = USUAL[0];
   for (const row of USUAL) if (row[0] <= hm) u = row;
   return { at: "usual-" + u[0], place: u[1], doing: u[2], mood: u[3], thought: "" };
+}
+
+// things on the walls and the desk you can look at up close. box = [x from, x to, height from, height to, depth], metres.
+const THINGS = [
+  { id: "planet", name: "the planet poster", box: [-1.95, -1.40, 1.30, 2.10, -1.6], title: "The Slow Saturns",
+    text: "Tour poster for a band that doesn't quite exist.",
+    art: '<svg class="art" viewBox="0 0 330 480" role="img" aria-label="A pink ringed planet on a midnight blue poster"><rect width="330" height="480" fill="#0a1030"/><g fill="#f1ecdf"><circle cx="48" cy="70" r="2"/><circle cx="280" cy="52" r="1.6"/><circle cx="250" cy="150" r="1.4"/><circle cx="70" cy="330" r="1.8"/><circle cx="292" cy="372" r="2"/><circle cx="130" cy="110" r="1.2"/></g><circle cx="165" cy="216" r="96" fill="#e85aa6"/><ellipse cx="165" cy="216" rx="150" ry="26" fill="none" stroke="#5fd2cc" stroke-width="14"/><path d="M69 216a96 96 0 0 1 192 0" fill="#e85aa6"/><text x="165" y="392" text-anchor="middle" fill="#f1ecdf" font-family="monospace" font-size="26" letter-spacing="3">THE SLOW SATURNS</text><text x="165" y="424" text-anchor="middle" fill="#c8ff3d" font-family="monospace" font-size="13" letter-spacing="2">ONE NIGHT · SOMEWHERE SOUTH</text></svg>' },
+  { id: "mountain", name: "the mountain poster", box: [-1.25, -0.65, 1.45, 2.25, -1.6], title: "A Mountain Called Tuesday",
+    text: "Film poster. Not showing anywhere.",
+    art: '<svg class="art" viewBox="0 0 360 480" role="img" aria-label="A dark triangle mountain under a pink dot on a cream poster"><rect width="360" height="480" fill="#e9e3d2"/><circle cx="180" cy="92" r="34" fill="#e85aa6"/><path d="M48 356 180 130 312 356Z" fill="#17152b"/><text x="180" y="404" text-anchor="middle" fill="#17152b" font-family="monospace" font-size="19" letter-spacing="2">A MOUNTAIN CALLED TUESDAY</text><text x="180" y="432" text-anchor="middle" fill="#17152b" font-family="monospace" font-size="12" letter-spacing="2" opacity=".6">A FILM IN ONE LONG WALK</text></svg>' },
+  { id: "star", name: "the star", box: [-0.13, 0.47, 1.85, 2.45, -1.6], title: "The star",
+    text: "Neon. On most of the night.",
+    art: '<svg class="art" viewBox="0 0 400 400" role="img" aria-label="A lime green neon star on a dark round board"><defs><filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="9" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs><rect width="400" height="400" fill="#141230"/><circle cx="200" cy="200" r="170" fill="#0d1612"/><path d="M200 70 232 158 326 160 251 216 278 306 200 252 122 306 149 216 74 160 168 158Z" fill="none" stroke="#c8ff3d" stroke-width="9" stroke-linejoin="round" filter="url(#glow)"/></svg>' },
+  { id: "fridge", name: "the fridge", box: [2.45, 3.15, 0.25, 1.68, -0.92], title: "The fridge", notes: "door" },
+  { id: "shoebox", name: "the shoebox", box: [-3.12, -2.66, 0.56, 0.78, -1.28], title: "The shoebox", notes: "box", onlyWith: "box" },
+  { id: "board", name: "the drawing board", box: [0.82, 1.50, 0.80, 1.24, -1.30], title: "The drawing board",
+    text: "Page one. Three panels, nothing in them yet.",
+    art: '<svg class="art" viewBox="0 0 520 340" role="img" aria-label="A comic page with three empty panels"><rect width="520" height="340" fill="#7d8088"/><rect x="40" y="26" width="440" height="288" fill="#efe9da"/><g fill="none" stroke="#17152b" stroke-width="4"><rect x="70" y="56" width="112" height="228"/><rect x="204" y="56" width="112" height="228"/><rect x="338" y="56" width="112" height="228"/></g></svg>' },
+];
+const closer = el("closer");
+const NOTE_COLOURS = ["#f3d36b", "#f29cc4", "#8fe3df", "#cdf070"];
+const hash = (str) => { let h = 2166136261; for (const c of str) h = Math.imul(h ^ c.charCodeAt(0), 16777619); return (h >>> 0); };
+const niceDate = (at) => new Date(at.slice(0, 10) + "T12:00:00Z").toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "short", timeZone: "UTC" });
+function postits(notes, boxed) {              // the notes, big enough to read
+  const wrap = document.createElement("div"); wrap.className = "door" + (boxed ? " box" : "");
+  if (!notes.length) { const p = document.createElement("p"); p.className = "empty"; p.textContent = boxed ? "Empty." : "Nothing on the door."; wrap.appendChild(p); }
+  for (const n of [...notes].reverse()) {     // newest first
+    const h = hash(n.id), d = document.createElement("div"); d.className = "postit";
+    d.style.background = NOTE_COLOURS[h % 4]; d.style.transform = "rotate(" + (((h >>> 3) % 9) - 4) * 0.8 + "deg)";
+    d.appendChild(document.createTextNode(n.text));
+    const t = document.createElement("time"); t.textContent = niceDate(n.at); d.appendChild(t); wrap.appendChild(d);
+  }
+  return wrap;
+}
+function lookCloser(t) {
+  const art = el("closer-art"); art.replaceChildren();
+  if (t.notes) {
+    const n = notesNow()[t.notes]; art.appendChild(postits(n, t.notes === "box"));
+    el("closer-text").textContent = t.notes === "door"
+      ? (n.length ? n.length + (n.length === 1 ? " note" : " notes") + " from Dad." : "No notes at the moment.")
+      : n.length + (n.length === 1 ? " old note" : " old notes") + " from Dad, off the fridge.";
+  } else { art.innerHTML = t.art; el("closer-text").textContent = t.text; }
+  el("closer-title").textContent = t.title;
+  closer.showModal(); closer.scrollTop = 0;
+}
+if (!("closedBy" in HTMLDialogElement.prototype)) {        // tap outside to close, where the browser doesn't do it itself
+  closer.addEventListener("click", (e) => {
+    if (e.target !== closer) return;
+    const r = closer.getBoundingClientRect();
+    if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) closer.close();
+  });
+}
+function placeThings() {
+  const v = new THREE.Vector3(), list = el("things"); view.updateMatrixWorld();
+  for (const t of THINGS) {
+    const [x0, x1, y0, y1, z] = t.box, pts = [[x0, y0], [x1, y0], [x0, y1], [x1, y1]].map(([x, y]) => { v.set(x, y, z).project(view); return [v.x * 50 + 50, -v.y * 50 + 50]; });
+    const xs = pts.map(p => p[0]), ys = pts.map(p => p[1]);
+    const b = document.createElement("button"); b.type = "button"; b.className = "spot"; b.setAttribute("aria-label", "Look closer at " + t.name);
+    b.style.left = (Math.min(...xs) + Math.max(...xs)) / 2 + "%"; b.style.top = (Math.min(...ys) + Math.max(...ys)) / 2 + "%";
+    b.style.width = (Math.max(...xs) - Math.min(...xs)) + "%"; b.style.height = (Math.max(...ys) - Math.min(...ys)) + "%";
+    b.onclick = () => lookCloser(t); stage.insertBefore(b, bubble);
+    const l = document.createElement("button"); l.type = "button"; l.textContent = t.name; l.onclick = () => lookCloser(t); list.appendChild(l);
+    t.buttons = [b, l];
+  }
+  list.hidden = false;
+}
+
+// the notes themselves, small, on the fridge door in the room
+const doorNotes = new THREE.Group(); let doorKey = null;
+function showNotes() {
+  const { door, box } = notesNow(), key = door.map(n => n.id).join("|") + "#" + box.length;
+  if (key === doorKey) return; doorKey = key;
+  for (const t of THINGS) if (t.onlyWith) for (const b of t.buttons || []) b.hidden = !box.length;
+  for (const m of [...doorNotes.children]) { doorNotes.remove(m); m.geometry.dispose(); m.material.dispose(); }
+  door.forEach((n, i) => {
+    const h = hash(n.id), top = (h >>> 5) % 3 !== 0;                       // most go on the top door
+    const m = new THREE.Mesh(new THREE.PlaneGeometry(0.115, 0.115), new THREE.MeshBasicMaterial({ color: new THREE.Color(NOTE_COLOURS[h % 4]).multiplyScalar(0.5), toneMapped: false }));
+    const u = ((h >>> 8) % 1000) / 1000, v = ((h >>> 18) % 1000) / 1000;
+    m.position.set(2.66 + u * 0.40, top ? 1.24 + v * 0.36 : 0.36 + v * 0.66, -0.915 + i * 0.0006);
+    m.rotation.z = ((((h >>> 3) % 9) - 4) * 0.8) * Math.PI / 180;
+    doorNotes.add(m);
+  });
 }
 
 const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
@@ -218,7 +349,7 @@ async function boot() {
   const b = currentBeat(); s.beat = b; s.place = b.place;
   const sp = flat.spots[b.place]; him.position.set(sp.x, 0, sp.z); s.heading = s.want = rad(sp.face);
   settle(0, true);
-  resize(); el("load").remove();
+  resize(); el("load").remove(); placeThings(); scene.add(doorNotes); showNotes();
   window.__flat = { s, london, currentBeat };
   setInterval(fetchPlan, REFRESH_MIN * 60000);
   renderer.setAnimationLoop(tick);
@@ -268,7 +399,7 @@ function tick(ms) {
       const moved = b.place !== s.beat.place; s.beat = b;
       if (moved || s.mode === "walk") walkTo(b.place); else { getUp(); settle(now); }
     } else if (b.thought !== s.beat.thought || b.mood !== s.beat.mood) { s.beat = b; if (s.mode === "there") settle(now); }
-    describe();
+    describe(); showNotes();
   }
 
   if (s.mode === "walk") {

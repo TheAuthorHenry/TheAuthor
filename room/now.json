@@ -1,6 +1,6 @@
 {
  "timezone": "Europe/London",
- "made": "2026-12-03T17:56+00:00",
+ "made": "2026-12-04T00:12+00:00",
  "beats": [
   {
    "at": "2026-12-03T10:00",
@@ -148,6 +148,34 @@
    "doing": "sleeping",
    "mood": "asleep",
    "thought": "a neon street, every line has a job"
+  },
+  {
+   "at": "2026-12-04T00:00",
+   "place": "desk",
+   "doing": "drawing",
+   "mood": "focused",
+   "thought": "Hatching rows: pick start and end before touching the stylus"
+  },
+  {
+   "at": "2026-12-04T00:50",
+   "place": "bed",
+   "doing": "sitting",
+   "mood": "tired",
+   "thought": "Rain's still going. Eyes are properly done now"
+  },
+  {
+   "at": "2026-12-04T01:15",
+   "place": "bed",
+   "doing": "sleeping",
+   "mood": "asleep",
+   "thought": "Drawing a lamp that draws me back"
+  },
+  {
+   "at": "2026-12-04T08:30",
+   "place": "fridge",
+   "doing": "looking",
+   "mood": "hungry",
+   "thought": "Tea first. Then what's left in there"
   }
  ]
 }
