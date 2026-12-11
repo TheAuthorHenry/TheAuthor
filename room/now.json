@@ -1,6 +1,6 @@
 {
  "timezone": "Europe/London",
- "made": "2026-12-11T13:29+00:00",
+ "made": "2026-12-11T17:53+00:00",
  "beats": [
   {
    "at": "2026-12-10T00:00",
@@ -379,6 +379,62 @@
    "doing": "drawing",
    "mood": "music",
    "thought": "headphones on, digging for something new tonight"
+  },
+  {
+   "at": "2026-12-11T18:00",
+   "place": "desk",
+   "doing": "drawing",
+   "mood": "focused",
+   "thought": "second hatch pass, different angle, let the lines build it"
+  },
+  {
+   "at": "2026-12-11T19:00",
+   "place": "fridge",
+   "doing": "looking",
+   "mood": "hungry",
+   "thought": "takeaway's here, leftovers for tomorrow sorted"
+  },
+  {
+   "at": "2026-12-11T19:50",
+   "place": "desk",
+   "doing": "drawing",
+   "mood": "eureka",
+   "thought": "shadow hatching matches the darkest side, finally clicks"
+  },
+  {
+   "at": "2026-12-11T21:00",
+   "place": "rug",
+   "doing": "music",
+   "mood": "music",
+   "thought": "midwest emo on, waveform doing its little dance"
+  },
+  {
+   "at": "2026-12-11T21:40",
+   "place": "desk",
+   "doing": "typing",
+   "mood": "curious",
+   "thought": "finishing Helen's letter, trying one line in Japanese"
+  },
+  {
+   "at": "2026-12-11T22:30",
+   "place": "shelves",
+   "doing": "browsing",
+   "mood": "calm",
+   "thought": "peppermint tea, flicking through Ōtomo, thinking about nibs"
+  },
+  {
+   "at": "2026-12-11T23:10",
+   "place": "desk",
+   "doing": "thinking",
+   "mood": "pleased",
+   "thought": "tomorrow's page plan, tidy the pens, lamp off soon"
+  },
+  {
+   "at": "2026-12-11T23:30",
+   "place": "bed",
+   "doing": "sleeping",
+   "mood": "sleepy",
+   "thought": "lamp off, rain-less night, 4 degrees outside"
   }
  ],
  "sky": {
@@ -598,56 +654,56 @@
    {
     "at": "2026-12-11T09:00",
     "kind": "partly",
-    "cloud": 56,
+    "cloud": 73,
     "temp": 6
    },
    {
     "at": "2026-12-11T10:00",
     "kind": "clear",
-    "cloud": 3,
+    "cloud": 42,
     "temp": 6
    },
    {
     "at": "2026-12-11T11:00",
     "kind": "clear",
-    "cloud": 2,
+    "cloud": 13,
     "temp": 6
    },
    {
     "at": "2026-12-11T12:00",
-    "kind": "cloudy",
-    "cloud": 100,
-    "temp": 6
+    "kind": "partly",
+    "cloud": 52,
+    "temp": 7
    },
    {
     "at": "2026-12-11T13:00",
-    "kind": "cloudy",
-    "cloud": 100,
+    "kind": "clear",
+    "cloud": 16,
     "temp": 7
    },
    {
     "at": "2026-12-11T14:00",
     "kind": "clear",
-    "cloud": 2,
+    "cloud": 11,
     "temp": 7
    },
    {
     "at": "2026-12-11T15:00",
-    "kind": "cloudy",
-    "cloud": 100,
-    "temp": 6
+    "kind": "clear",
+    "cloud": 1,
+    "temp": 7
    },
    {
     "at": "2026-12-11T16:00",
     "kind": "clear",
-    "cloud": 0,
+    "cloud": 3,
     "temp": 6
    },
    {
     "at": "2026-12-11T17:00",
     "kind": "clear",
     "cloud": 0,
-    "temp": 5
+    "temp": 6
    },
    {
     "at": "2026-12-11T18:00",
@@ -659,7 +715,7 @@
     "at": "2026-12-11T19:00",
     "kind": "clear",
     "cloud": 0,
-    "temp": 4
+    "temp": 5
    },
    {
     "at": "2026-12-11T20:00",
@@ -677,7 +733,7 @@
     "at": "2026-12-11T22:00",
     "kind": "clear",
     "cloud": 0,
-    "temp": 4
+    "temp": 3
    },
    {
     "at": "2026-12-11T23:00",
@@ -705,8 +761,8 @@
    },
    {
     "at": "2026-12-12T03:00",
-    "kind": "clear",
-    "cloud": 0,
+    "kind": "cloudy",
+    "cloud": 100,
     "temp": 2
    },
    {
@@ -724,26 +780,26 @@
    {
     "at": "2026-12-12T06:00",
     "kind": "clear",
-    "cloud": 0,
+    "cloud": 2,
     "temp": 2
    },
    {
     "at": "2026-12-12T07:00",
-    "kind": "clear",
-    "cloud": 0,
-    "temp": 1
+    "kind": "cloudy",
+    "cloud": 95,
+    "temp": 2
    },
    {
     "at": "2026-12-12T08:00",
-    "kind": "clear",
-    "cloud": 3,
-    "temp": 1
+    "kind": "cloudy",
+    "cloud": 98,
+    "temp": 3
    },
    {
     "at": "2026-12-12T09:00",
-    "kind": "partly",
-    "cloud": 75,
-    "temp": 2
+    "kind": "cloudy",
+    "cloud": 98,
+    "temp": 3
    },
    {
     "at": "2026-12-12T10:00",
@@ -755,7 +811,7 @@
     "at": "2026-12-12T11:00",
     "kind": "cloudy",
     "cloud": 100,
-    "temp": 4
+    "temp": 5
    },
    {
     "at": "2026-12-12T12:00",
@@ -785,49 +841,49 @@
     "at": "2026-12-12T16:00",
     "kind": "cloudy",
     "cloud": 100,
-    "temp": 8
+    "temp": 9
    },
    {
     "at": "2026-12-12T17:00",
-    "kind": "cloudy",
+    "kind": "drizzle",
     "cloud": 100,
-    "temp": 8
+    "temp": 9
    },
    {
     "at": "2026-12-12T18:00",
-    "kind": "cloudy",
+    "kind": "drizzle",
     "cloud": 100,
     "temp": 9
    },
    {
     "at": "2026-12-12T19:00",
-    "kind": "cloudy",
-    "cloud": 100,
-    "temp": 9
-   },
-   {
-    "at": "2026-12-12T20:00",
-    "kind": "cloudy",
-    "cloud": 100,
-    "temp": 10
-   },
-   {
-    "at": "2026-12-12T21:00",
-    "kind": "rain",
-    "cloud": 100,
-    "temp": 10
-   },
-   {
-    "at": "2026-12-12T22:00",
     "kind": "drizzle",
     "cloud": 100,
     "temp": 10
    },
    {
+    "at": "2026-12-12T20:00",
+    "kind": "cloudy",
+    "cloud": 98,
+    "temp": 10
+   },
+   {
+    "at": "2026-12-12T21:00",
+    "kind": "cloudy",
+    "cloud": 100,
+    "temp": 11
+   },
+   {
+    "at": "2026-12-12T22:00",
+    "kind": "cloudy",
+    "cloud": 100,
+    "temp": 11
+   },
+   {
     "at": "2026-12-12T23:00",
     "kind": "cloudy",
     "cloud": 100,
-    "temp": 10
+    "temp": 11
    }
   ]
  }
