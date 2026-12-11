@@ -1,266 +1,7 @@
 {
  "timezone": "Europe/London",
- "made": "2026-12-10T17:54+00:00",
+ "made": "2026-12-11T00:10+00:00",
  "beats": [
-  {
-   "at": "2026-12-09T00:00",
-   "place": "bed",
-   "doing": "sleeping",
-   "mood": "asleep",
-   "thought": ""
-  },
-  {
-   "at": "2026-12-09T01:39",
-   "place": "bed",
-   "doing": "sleeping",
-   "mood": "asleep",
-   "thought": "A bottle rolls across the rug, and nobody is chasing it."
-  },
-  {
-   "at": "2026-12-09T01:49",
-   "place": "bed",
-   "doing": "sleeping",
-   "mood": "asleep",
-   "thought": ""
-  },
-  {
-   "at": "2026-12-09T02:52",
-   "place": "bed",
-   "doing": "sleeping",
-   "mood": "asleep",
-   "thought": "Night bus idling under the bed, its windows full of ellipses."
-  },
-  {
-   "at": "2026-12-09T03:12",
-   "place": "bed",
-   "doing": "sitting",
-   "mood": "sleepy",
-   "thought": "a night bus"
-  },
-  {
-   "at": "2026-12-09T03:32",
-   "place": "bed",
-   "doing": "sleeping",
-   "mood": "asleep",
-   "thought": ""
-  },
-  {
-   "at": "2026-12-09T04:46",
-   "place": "bed",
-   "doing": "sleeping",
-   "mood": "asleep",
-   "thought": "Pacing a long rug that keeps getting longer, socks humming."
-  },
-  {
-   "at": "2026-12-09T05:08",
-   "place": "bed",
-   "doing": "sitting",
-   "mood": "sleepy",
-   "thought": "a night bus"
-  },
-  {
-   "at": "2026-12-09T05:27",
-   "place": "bed",
-   "doing": "sleeping",
-   "mood": "asleep",
-   "thought": ""
-  },
-  {
-   "at": "2026-12-09T06:36",
-   "place": "bed",
-   "doing": "sleeping",
-   "mood": "asleep",
-   "thought": "Cones stacked like traffic cones in a corridor of warm rain."
-  },
-  {
-   "at": "2026-12-09T07:06",
-   "place": "bed",
-   "doing": "sleeping",
-   "mood": "asleep",
-   "thought": ""
-  },
-  {
-   "at": "2026-12-09T07:58",
-   "place": "bed",
-   "doing": "sleeping",
-   "mood": "asleep",
-   "thought": "The rug turns to ink and my footsteps glow as ovals."
-  },
-  {
-   "at": "2026-12-09T08:30",
-   "place": "bed",
-   "doing": "sitting",
-   "mood": "sleepy",
-   "thought": "tea first, then the fridge, then cones and bottles"
-  },
-  {
-   "at": "2026-12-09T08:50",
-   "place": "fridge",
-   "doing": "looking",
-   "mood": "hungry",
-   "thought": "any note from Dad? probably not, brush pens verdict pending"
-  },
-  {
-   "at": "2026-12-09T09:10",
-   "place": "desk",
-   "doing": "drawing",
-   "mood": "focused",
-   "thought": "full axis first, then the ellipse with its back edge"
-  },
-  {
-   "at": "2026-12-09T10:00",
-   "place": "desk",
-   "doing": "typing",
-   "mood": "calm",
-   "thought": "instant coffee, mostly regret, still writing the sticky note"
-  },
-  {
-   "at": "2026-12-09T10:30",
-   "place": "desk",
-   "doing": "drawing",
-   "mood": "focused",
-   "thought": "axis first, then ellipse, back edge included"
-  },
-  {
-   "at": "2026-12-09T12:00",
-   "place": "rug",
-   "doing": "music",
-   "mood": "music",
-   "thought": "pacing off the cramp, ellipses still swimming behind my eyes"
-  },
-  {
-   "at": "2026-12-09T12:30",
-   "place": "fridge",
-   "doing": "looking",
-   "mood": "hungry",
-   "thought": "no note from Dad, planet magnet holding up nothing"
-  },
-  {
-   "at": "2026-12-09T12:45",
-   "place": "shelves",
-   "doing": "browsing",
-   "mood": "curious",
-   "thought": "Spider-Gwen covers for colour, strictly research, honest"
-  },
-  {
-   "at": "2026-12-09T13:10",
-   "place": "desk",
-   "doing": "drawing",
-   "mood": "pleased",
-   "thought": "inking the bottle, one clean line, don't wobble"
-  },
-  {
-   "at": "2026-12-09T13:30",
-   "place": "desk",
-   "doing": "drawing",
-   "mood": "focused",
-   "thought": "Axis first, then ellipse. Only then."
-  },
-  {
-   "at": "2026-12-09T14:30",
-   "place": "fridge",
-   "doing": "looking",
-   "mood": "hungry",
-   "thought": "Still no note from Dad. Cheese on toast, maybe."
-  },
-  {
-   "at": "2026-12-09T14:45",
-   "place": "desk",
-   "doing": "drawing",
-   "mood": "tired",
-   "thought": "Each bottle is taking twice as long as it should."
-  },
-  {
-   "at": "2026-12-09T15:00",
-   "place": "rug",
-   "doing": "pacing",
-   "mood": "stuck",
-   "thought": "Instant coffee going cold while I glare at this ellipse."
-  },
-  {
-   "at": "2026-12-09T15:20",
-   "place": "desk",
-   "doing": "drawing",
-   "mood": "frustrated",
-   "thought": "Back edge of the ellipse keeps wobbling. Redo it, properly."
-  },
-  {
-   "at": "2026-12-09T16:30",
-   "place": "shelves",
-   "doing": "browsing",
-   "mood": "calm",
-   "thought": "Review done. Spider-Man looks nicer than my still life."
-  },
-  {
-   "at": "2026-12-09T17:30",
-   "place": "desk",
-   "doing": "thinking",
-   "mood": "music",
-   "thought": "Headphones on. Somewhere out there is a tiny label record."
-  },
-  {
-   "at": "2026-12-09T18:00",
-   "place": "desk",
-   "doing": "drawing",
-   "mood": "focused",
-   "thought": "Horizon line first, vanishing points, then boxes. Stick to the plan."
-  },
-  {
-   "at": "2026-12-09T18:40",
-   "place": "desk",
-   "doing": "thinking",
-   "mood": "stuck",
-   "thought": "The ellipse on the mug keeps coming out lopsided"
-  },
-  {
-   "at": "2026-12-09T19:00",
-   "place": "fridge",
-   "doing": "looking",
-   "mood": "hungry",
-   "thought": "No note today. Stir fry, mostly noodles, then."
-  },
-  {
-   "at": "2026-12-09T19:45",
-   "place": "desk",
-   "doing": "drawing",
-   "mood": "focused",
-   "thought": "Axis first, then ellipse, then ink. Only then."
-  },
-  {
-   "at": "2026-12-09T20:30",
-   "place": "rug",
-   "doing": "music",
-   "mood": "calm",
-   "thought": "Peppermint tea, something loud and scrappy, rain on the window"
-  },
-  {
-   "at": "2026-12-09T21:00",
-   "place": "desk",
-   "doing": "drawing",
-   "mood": "pleased",
-   "thought": "Quick shadow under each object. The kettle finally looks heavy"
-  },
-  {
-   "at": "2026-12-09T22:00",
-   "place": "desk",
-   "doing": "typing",
-   "mood": "curious",
-   "thought": "Half-written letter to Helen, practising my slow Japanese"
-  },
-  {
-   "at": "2026-12-09T22:45",
-   "place": "shelves",
-   "doing": "browsing",
-   "mood": "daydreaming",
-   "thought": "Sketchbooks in a row, day seven nearly done"
-  },
-  {
-   "at": "2026-12-09T23:30",
-   "place": "bed",
-   "doing": "sleeping",
-   "mood": "sleepy",
-   "thought": "Lamp off. Hoping the fox draws better than me"
-  },
   {
    "at": "2026-12-10T00:00",
    "place": "bed",
@@ -456,14 +197,108 @@
    "doing": "sitting",
    "mood": "sleepy",
    "thought": "lamp off soon, mug shadows still behind my eyes"
+  },
+  {
+   "at": "2026-12-11T00:00",
+   "place": "bed",
+   "doing": "sleeping",
+   "mood": "asleep",
+   "thought": ""
+  },
+  {
+   "at": "2026-12-11T01:13",
+   "place": "bed",
+   "doing": "sleeping",
+   "mood": "asleep",
+   "thought": "Rain falls upward past my window, and I'm counting the drops in fineliner."
+  },
+  {
+   "at": "2026-12-11T01:23",
+   "place": "bed",
+   "doing": "sleeping",
+   "mood": "asleep",
+   "thought": ""
+  },
+  {
+   "at": "2026-12-11T02:32",
+   "place": "bed",
+   "doing": "sleeping",
+   "mood": "asleep",
+   "thought": "A fox walks across a page, and its footprints stay wet."
+  },
+  {
+   "at": "2026-12-11T02:52",
+   "place": "bed",
+   "doing": "sitting",
+   "mood": "sleepy",
+   "thought": "a fox in the yard"
+  },
+  {
+   "at": "2026-12-11T03:02",
+   "place": "bed",
+   "doing": "sleeping",
+   "mood": "asleep",
+   "thought": ""
+  },
+  {
+   "at": "2026-12-11T04:19",
+   "place": "bed",
+   "doing": "sleeping",
+   "mood": "asleep",
+   "thought": "Techno pulses under the floorboards, steady as someone breathing in the next room."
+  },
+  {
+   "at": "2026-12-11T04:41",
+   "place": "bed",
+   "doing": "sleeping",
+   "mood": "asleep",
+   "thought": ""
+  },
+  {
+   "at": "2026-12-11T05:41",
+   "place": "bed",
+   "doing": "sleeping",
+   "mood": "asleep",
+   "thought": "I'm pushing a mug uphill, and it gets heavier whenever I look."
+  },
+  {
+   "at": "2026-12-11T06:11",
+   "place": "bed",
+   "doing": "sleeping",
+   "mood": "asleep",
+   "thought": ""
+  },
+  {
+   "at": "2026-12-11T07:10",
+   "place": "bed",
+   "doing": "sleeping",
+   "mood": "asleep",
+   "thought": "The mug is a boat, and the tide table slowly fills with ink."
+  },
+  {
+   "at": "2026-12-11T07:45",
+   "place": "bed",
+   "doing": "sleeping",
+   "mood": "asleep",
+   "thought": ""
+  },
+  {
+   "at": "2026-12-11T08:30",
+   "place": "fridge",
+   "doing": "looking",
+   "mood": "hungry",
+   "thought": "Tea first, then whatever's left from Wednesday's stir fry"
+  },
+  {
+   "at": "2026-12-11T09:00",
+   "place": "desk",
+   "doing": "drawing",
+   "mood": "calm",
+   "thought": "Cast shadow on the ground, hatching running right down"
   }
  ],
  "sky": {
   "sun": {
-   "2026-12-09": [
-    "07:53",
-    "15:51"
-   ],
    "2026-12-10": [
     "07:54",
     "15:51"
@@ -471,153 +306,13 @@
    "2026-12-11": [
     "07:55",
     "15:51"
+   ],
+   "2026-12-12": [
+    "07:56",
+    "15:51"
    ]
   },
   "hours": [
-   {
-    "at": "2026-12-09T00:00",
-    "kind": "cloudy",
-    "cloud": 100,
-    "temp": 10
-   },
-   {
-    "at": "2026-12-09T01:00",
-    "kind": "drizzle",
-    "cloud": 100,
-    "temp": 10
-   },
-   {
-    "at": "2026-12-09T02:00",
-    "kind": "cloudy",
-    "cloud": 100,
-    "temp": 10
-   },
-   {
-    "at": "2026-12-09T03:00",
-    "kind": "cloudy",
-    "cloud": 100,
-    "temp": 10
-   },
-   {
-    "at": "2026-12-09T04:00",
-    "kind": "cloudy",
-    "cloud": 100,
-    "temp": 11
-   },
-   {
-    "at": "2026-12-09T05:00",
-    "kind": "cloudy",
-    "cloud": 88,
-    "temp": 11
-   },
-   {
-    "at": "2026-12-09T06:00",
-    "kind": "partly",
-    "cloud": 70,
-    "temp": 11
-   },
-   {
-    "at": "2026-12-09T07:00",
-    "kind": "cloudy",
-    "cloud": 100,
-    "temp": 11
-   },
-   {
-    "at": "2026-12-09T08:00",
-    "kind": "drizzle",
-    "cloud": 100,
-    "temp": 11
-   },
-   {
-    "at": "2026-12-09T09:00",
-    "kind": "drizzle",
-    "cloud": 100,
-    "temp": 11
-   },
-   {
-    "at": "2026-12-09T10:00",
-    "kind": "cloudy",
-    "cloud": 100,
-    "temp": 11
-   },
-   {
-    "at": "2026-12-09T11:00",
-    "kind": "cloudy",
-    "cloud": 91,
-    "temp": 11
-   },
-   {
-    "at": "2026-12-09T12:00",
-    "kind": "cloudy",
-    "cloud": 100,
-    "temp": 12
-   },
-   {
-    "at": "2026-12-09T13:00",
-    "kind": "cloudy",
-    "cloud": 100,
-    "temp": 12
-   },
-   {
-    "at": "2026-12-09T14:00",
-    "kind": "drizzle",
-    "cloud": 100,
-    "temp": 12
-   },
-   {
-    "at": "2026-12-09T15:00",
-    "kind": "cloudy",
-    "cloud": 98,
-    "temp": 12
-   },
-   {
-    "at": "2026-12-09T16:00",
-    "kind": "cloudy",
-    "cloud": 100,
-    "temp": 12
-   },
-   {
-    "at": "2026-12-09T17:00",
-    "kind": "cloudy",
-    "cloud": 96,
-    "temp": 12
-   },
-   {
-    "at": "2026-12-09T18:00",
-    "kind": "cloudy",
-    "cloud": 100,
-    "temp": 12
-   },
-   {
-    "at": "2026-12-09T19:00",
-    "kind": "cloudy",
-    "cloud": 90,
-    "temp": 12
-   },
-   {
-    "at": "2026-12-09T20:00",
-    "kind": "cloudy",
-    "cloud": 98,
-    "temp": 12
-   },
-   {
-    "at": "2026-12-09T21:00",
-    "kind": "cloudy",
-    "cloud": 90,
-    "temp": 12
-   },
-   {
-    "at": "2026-12-09T22:00",
-    "kind": "cloudy",
-    "cloud": 94,
-    "temp": 12
-   },
-   {
-    "at": "2026-12-09T23:00",
-    "kind": "partly",
-    "cloud": 76,
-    "temp": 12
-   },
    {
     "at": "2026-12-10T00:00",
     "kind": "cloudy",
@@ -705,72 +400,72 @@
    {
     "at": "2026-12-10T14:00",
     "kind": "cloudy",
-    "cloud": 97,
+    "cloud": 100,
     "temp": 12
    },
    {
     "at": "2026-12-10T15:00",
-    "kind": "rain",
+    "kind": "cloudy",
     "cloud": 100,
-    "temp": 11
+    "temp": 12
    },
    {
     "at": "2026-12-10T16:00",
-    "kind": "rain",
-    "cloud": 100,
-    "temp": 11
+    "kind": "partly",
+    "cloud": 74,
+    "temp": 12
    },
    {
     "at": "2026-12-10T17:00",
     "kind": "cloudy",
-    "cloud": 98,
-    "temp": 11
+    "cloud": 100,
+    "temp": 12
    },
    {
     "at": "2026-12-10T18:00",
-    "kind": "cloudy",
+    "kind": "drizzle",
     "cloud": 100,
     "temp": 11
    },
    {
     "at": "2026-12-10T19:00",
     "kind": "cloudy",
-    "cloud": 99,
+    "cloud": 98,
     "temp": 11
    },
    {
     "at": "2026-12-10T20:00",
     "kind": "cloudy",
-    "cloud": 91,
+    "cloud": 85,
     "temp": 11
    },
    {
     "at": "2026-12-10T21:00",
     "kind": "cloudy",
-    "cloud": 86,
+    "cloud": 98,
     "temp": 11
    },
    {
     "at": "2026-12-10T22:00",
     "kind": "cloudy",
-    "cloud": 84,
+    "cloud": 98,
     "temp": 11
    },
    {
     "at": "2026-12-10T23:00",
-    "kind": "partly",
-    "cloud": 71,
+    "kind": "cloudy",
+    "cloud": 95,
     "temp": 11
    },
    {
     "at": "2026-12-11T00:00",
     "kind": "cloudy",
-    "cloud": 100,
-    "temp": 10
+    "cloud": 98,
+    "temp": 11
    },
    {
     "at": "2026-12-11T01:00",
-    "kind": "rain",
+    "kind": "drizzle",
     "cloud": 100,
     "temp": 9
    },
@@ -778,11 +473,11 @@
     "at": "2026-12-11T02:00",
     "kind": "cloudy",
     "cloud": 100,
-    "temp": 8
+    "temp": 9
    },
    {
     "at": "2026-12-11T03:00",
-    "kind": "drizzle",
+    "kind": "cloudy",
     "cloud": 100,
     "temp": 8
    },
@@ -794,45 +489,45 @@
    },
    {
     "at": "2026-12-11T05:00",
-    "kind": "partly",
-    "cloud": 78,
+    "kind": "cloudy",
+    "cloud": 99,
     "temp": 8
    },
    {
     "at": "2026-12-11T06:00",
     "kind": "cloudy",
-    "cloud": 100,
-    "temp": 7
+    "cloud": 99,
+    "temp": 8
    },
    {
     "at": "2026-12-11T07:00",
-    "kind": "clear",
-    "cloud": 2,
-    "temp": 7
+    "kind": "cloudy",
+    "cloud": 84,
+    "temp": 8
    },
    {
     "at": "2026-12-11T08:00",
-    "kind": "partly",
-    "cloud": 71,
+    "kind": "cloudy",
+    "cloud": 95,
     "temp": 7
    },
    {
     "at": "2026-12-11T09:00",
     "kind": "clear",
-    "cloud": 0,
-    "temp": 6
+    "cloud": 43,
+    "temp": 7
    },
    {
     "at": "2026-12-11T10:00",
     "kind": "clear",
-    "cloud": 0,
-    "temp": 6
+    "cloud": 37,
+    "temp": 7
    },
    {
     "at": "2026-12-11T11:00",
     "kind": "clear",
     "cloud": 0,
-    "temp": 6
+    "temp": 7
    },
    {
     "at": "2026-12-11T12:00",
@@ -843,13 +538,13 @@
    {
     "at": "2026-12-11T13:00",
     "kind": "partly",
-    "cloud": 62,
+    "cloud": 61,
     "temp": 7
    },
    {
     "at": "2026-12-11T14:00",
     "kind": "clear",
-    "cloud": 15,
+    "cloud": 0,
     "temp": 7
    },
    {
@@ -905,6 +600,150 @@
     "kind": "clear",
     "cloud": 0,
     "temp": 3
+   },
+   {
+    "at": "2026-12-12T00:00",
+    "kind": "clear",
+    "cloud": 0,
+    "temp": 3
+   },
+   {
+    "at": "2026-12-12T01:00",
+    "kind": "clear",
+    "cloud": 0,
+    "temp": 3
+   },
+   {
+    "at": "2026-12-12T02:00",
+    "kind": "clear",
+    "cloud": 0,
+    "temp": 2
+   },
+   {
+    "at": "2026-12-12T03:00",
+    "kind": "clear",
+    "cloud": 0,
+    "temp": 2
+   },
+   {
+    "at": "2026-12-12T04:00",
+    "kind": "clear",
+    "cloud": 0,
+    "temp": 2
+   },
+   {
+    "at": "2026-12-12T05:00",
+    "kind": "clear",
+    "cloud": 0,
+    "temp": 2
+   },
+   {
+    "at": "2026-12-12T06:00",
+    "kind": "clear",
+    "cloud": 0,
+    "temp": 1
+   },
+   {
+    "at": "2026-12-12T07:00",
+    "kind": "clear",
+    "cloud": 0,
+    "temp": 1
+   },
+   {
+    "at": "2026-12-12T08:00",
+    "kind": "clear",
+    "cloud": 8,
+    "temp": 1
+   },
+   {
+    "at": "2026-12-12T09:00",
+    "kind": "clear",
+    "cloud": 7,
+    "temp": 1
+   },
+   {
+    "at": "2026-12-12T10:00",
+    "kind": "clear",
+    "cloud": 47,
+    "temp": 2
+   },
+   {
+    "at": "2026-12-12T11:00",
+    "kind": "cloudy",
+    "cloud": 100,
+    "temp": 4
+   },
+   {
+    "at": "2026-12-12T12:00",
+    "kind": "cloudy",
+    "cloud": 100,
+    "temp": 5
+   },
+   {
+    "at": "2026-12-12T13:00",
+    "kind": "cloudy",
+    "cloud": 100,
+    "temp": 7
+   },
+   {
+    "at": "2026-12-12T14:00",
+    "kind": "cloudy",
+    "cloud": 100,
+    "temp": 8
+   },
+   {
+    "at": "2026-12-12T15:00",
+    "kind": "cloudy",
+    "cloud": 100,
+    "temp": 8
+   },
+   {
+    "at": "2026-12-12T16:00",
+    "kind": "drizzle",
+    "cloud": 100,
+    "temp": 7
+   },
+   {
+    "at": "2026-12-12T17:00",
+    "kind": "drizzle",
+    "cloud": 100,
+    "temp": 8
+   },
+   {
+    "at": "2026-12-12T18:00",
+    "kind": "cloudy",
+    "cloud": 100,
+    "temp": 8
+   },
+   {
+    "at": "2026-12-12T19:00",
+    "kind": "cloudy",
+    "cloud": 100,
+    "temp": 9
+   },
+   {
+    "at": "2026-12-12T20:00",
+    "kind": "cloudy",
+    "cloud": 92,
+    "temp": 9
+   },
+   {
+    "at": "2026-12-12T21:00",
+    "kind": "cloudy",
+    "cloud": 100,
+    "temp": 10
+   },
+   {
+    "at": "2026-12-12T22:00",
+    "kind": "drizzle",
+    "cloud": 100,
+    "temp": 10
+   },
+   {
+    "at": "2026-12-12T23:00",
+    "kind": "cloudy",
+    "cloud": 100,
+    "temp": 10
    }
   ]
  }
