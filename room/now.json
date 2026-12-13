@@ -1,6 +1,6 @@
 {
  "timezone": "Europe/London",
- "made": "2026-12-13T10:22+00:00",
+ "made": "2026-12-13T13:23+00:00",
  "beats": [
   {
    "at": "2026-12-12T00:00",
@@ -372,6 +372,48 @@
    "doing": "typing",
    "mood": "happy",
    "thought": "Half-written letter to Helen, adding the shadow-box dream"
+  },
+  {
+   "at": "2026-12-13T13:30",
+   "place": "desk",
+   "doing": "drawing",
+   "mood": "focused",
+   "thought": "texture exercises first, rough marks tested in ink"
+  },
+  {
+   "at": "2026-12-13T15:00",
+   "place": "fridge",
+   "doing": "looking",
+   "mood": "hungry",
+   "thought": "tea, maybe cheese on toast if there's cheese"
+  },
+  {
+   "at": "2026-12-13T15:15",
+   "place": "desk",
+   "doing": "drawing",
+   "mood": "eureka",
+   "thought": "hatching goes with the grain, that's why it reads"
+  },
+  {
+   "at": "2026-12-13T16:30",
+   "place": "bed",
+   "doing": "sitting",
+   "mood": "tired",
+   "thought": "hand's cramped, eyes want the grey window instead"
+  },
+  {
+   "at": "2026-12-13T17:00",
+   "place": "shelves",
+   "doing": "browsing",
+   "mood": "curious",
+   "thought": "Helen's shoebox, letter needs a proper second page"
+  },
+  {
+   "at": "2026-12-13T17:30",
+   "place": "desk",
+   "doing": "thinking",
+   "mood": "music",
+   "thought": "headphones on, digging for something new tonight"
   }
  ],
  "sky": {
@@ -592,13 +634,13 @@
     "at": "2026-12-13T09:00",
     "kind": "cloudy",
     "cloud": 100,
-    "temp": 9
+    "temp": 8
    },
    {
     "at": "2026-12-13T10:00",
     "kind": "cloudy",
     "cloud": 100,
-    "temp": 9
+    "temp": 8
    },
    {
     "at": "2026-12-13T11:00",
@@ -610,7 +652,7 @@
     "at": "2026-12-13T12:00",
     "kind": "cloudy",
     "cloud": 100,
-    "temp": 10
+    "temp": 9
    },
    {
     "at": "2026-12-13T13:00",
@@ -621,7 +663,7 @@
    {
     "at": "2026-12-13T14:00",
     "kind": "cloudy",
-    "cloud": 100,
+    "cloud": 98,
     "temp": 10
    },
    {
@@ -634,7 +676,7 @@
     "at": "2026-12-13T16:00",
     "kind": "cloudy",
     "cloud": 100,
-    "temp": 10
+    "temp": 9
    },
    {
     "at": "2026-12-13T17:00",
@@ -644,74 +686,74 @@
    },
    {
     "at": "2026-12-13T18:00",
-    "kind": "cloudy",
-    "cloud": 100,
-    "temp": 9
+    "kind": "clear",
+    "cloud": 0,
+    "temp": 8
    },
    {
     "at": "2026-12-13T19:00",
     "kind": "clear",
-    "cloud": 0,
+    "cloud": 44,
     "temp": 8
    },
    {
     "at": "2026-12-13T20:00",
-    "kind": "clear",
-    "cloud": 0,
-    "temp": 8
+    "kind": "cloudy",
+    "cloud": 88,
+    "temp": 7
    },
    {
     "at": "2026-12-13T21:00",
-    "kind": "partly",
-    "cloud": 64,
+    "kind": "cloudy",
+    "cloud": 100,
     "temp": 8
    },
    {
     "at": "2026-12-13T22:00",
     "kind": "cloudy",
-    "cloud": 98,
+    "cloud": 100,
     "temp": 8
    },
    {
     "at": "2026-12-13T23:00",
     "kind": "cloudy",
-    "cloud": 84,
+    "cloud": 100,
     "temp": 8
    },
    {
     "at": "2026-12-14T00:00",
     "kind": "cloudy",
-    "cloud": 98,
+    "cloud": 100,
     "temp": 8
    },
    {
     "at": "2026-12-14T01:00",
     "kind": "cloudy",
-    "cloud": 93,
+    "cloud": 100,
     "temp": 8
    },
    {
     "at": "2026-12-14T02:00",
     "kind": "cloudy",
-    "cloud": 98,
+    "cloud": 100,
     "temp": 8
    },
    {
     "at": "2026-12-14T03:00",
     "kind": "cloudy",
-    "cloud": 99,
+    "cloud": 97,
     "temp": 9
    },
    {
     "at": "2026-12-14T04:00",
     "kind": "clear",
-    "cloud": 41,
+    "cloud": 32,
     "temp": 8
    },
    {
     "at": "2026-12-14T05:00",
-    "kind": "clear",
-    "cloud": 48,
+    "kind": "cloudy",
+    "cloud": 100,
     "temp": 8
    },
    {
@@ -741,13 +783,13 @@
    {
     "at": "2026-12-14T10:00",
     "kind": "clear",
-    "cloud": 1,
+    "cloud": 35,
     "temp": 10
    },
    {
     "at": "2026-12-14T11:00",
     "kind": "cloudy",
-    "cloud": 99,
+    "cloud": 94,
     "temp": 12
    },
    {
@@ -796,7 +838,7 @@
     "at": "2026-12-14T19:00",
     "kind": "cloudy",
     "cloud": 100,
-    "temp": 12
+    "temp": 11
    },
    {
     "at": "2026-12-14T20:00",
@@ -813,13 +855,13 @@
    {
     "at": "2026-12-14T22:00",
     "kind": "clear",
-    "cloud": 13,
+    "cloud": 2,
     "temp": 11
    },
    {
     "at": "2026-12-14T23:00",
-    "kind": "clear",
-    "cloud": 27,
+    "kind": "cloudy",
+    "cloud": 100,
     "temp": 11
    }
   ]
